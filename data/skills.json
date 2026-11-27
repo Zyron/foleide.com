@@ -1,0 +1,107 @@
+[
+  {
+    "id": "agentic-ai",
+    "domain": "Agentic AI",
+    "maturity": "Production & Active R&D",
+    "summary": "Designing multi-agent workflows, tool-calling pipelines, and bounded autonomous agents that interact safely with external APIs.",
+    "capabilities": [
+      "Multi-agent systems",
+      "Agent orchestration",
+      "Autonomous workflows",
+      "Tool calling & function schemas",
+      "Subagent delegation"
+    ],
+    "evidenceProjects": ["calone-calendar", "galea-intelligence", "llm-agent-infrastructure"],
+    "evidenceNote": "Implemented voice/text calendar assistant (CalOne), research agent pipelines (Galea), and queue-coordinated multi-agent execution."
+  },
+  {
+    "id": "llm-engineering",
+    "domain": "LLM Engineering",
+    "maturity": "Production",
+    "summary": "Building reliable, schema-constrained LLM features and Model Context Protocol (MCP) integrations connected to live production systems.",
+    "capabilities": [
+      "Model Context Protocol (MCP)",
+      "Context engineering",
+      "Structured outputs",
+      "Model routing",
+      "Multimodal ingestion (text, links, images)"
+    ],
+    "evidenceProjects": ["calone-calendar", "neptus", "foleide-ai"],
+    "evidenceNote": "Shipped multimodal calendar import and a live MCP server in CalOne (1,500+ active users) plus read-only MCP endpoint on foleide.com."
+  },
+  {
+    "id": "ai-evaluation",
+    "domain": "AI Evaluation & Research",
+    "maturity": "Active R&D",
+    "summary": "Measuring LLM quality beyond ad-hoc prompting using structured test suites, grounding checks, and bias-aware experimental design.",
+    "capabilities": [
+      "Systematic LLM benchmarking",
+      "Ablation testing",
+      "Hindsight-bias prevention",
+      "Source grounding & citation checks",
+      "Hallucination mitigation"
+    ],
+    "evidenceProjects": ["galea-intelligence", "foleide-ai", "llm-agent-infrastructure"],
+    "evidenceNote": "Applied strict temporal cutoffs and source validation in financial/crypto research agents, and strict citation-or-refusal rules in Foleide AI."
+  },
+  {
+    "id": "ai-infrastructure",
+    "domain": "AI Infrastructure & Operations",
+    "maturity": "Production & R&D",
+    "summary": "Operating multi-provider LLM workloads reliably under strict rate limits, concurrency constraints, and cost budgets.",
+    "capabilities": [
+      "Multi-provider model architecture",
+      "Local & cloud LLM hybrid setups",
+      "Rate limiting & request queuing",
+      "Token & cost optimization",
+      "Linux & cloud deployment"
+    ],
+    "evidenceProjects": ["llm-agent-infrastructure", "calone-calendar"],
+    "evidenceNote": "Operates Linux backends on DigitalOcean plus Google Cloud, Vercel, and Supabase; built queued multi-agent runners across 100M+ tokens."
+  },
+  {
+    "id": "software-engineering",
+    "domain": "Software Engineering",
+    "maturity": "Production (30 years)",
+    "summary": "End-to-end full-stack engineering with clean APIs, version control discipline, automated regression tests, and continuous delivery.",
+    "capabilities": [
+      "Python, TypeScript, React, Next.js, R",
+      "REST API design & integrations",
+      "PostgreSQL & relational modeling",
+      "Git, pull requests & code review",
+      "GitHub Actions CI/CD & automated testing"
+    ],
+    "evidenceProjects": ["calone-calendar", "foleide-ai", "neptus"],
+    "evidenceNote": "Programming since 1996; full-stack architecture and CI/CD test automation in CalOne and Mexicano (NTNUI Padel)."
+  },
+  {
+    "id": "responsible-ai",
+    "domain": "Responsible AI & Oversight",
+    "maturity": "Applied in Product",
+    "summary": "Keeping humans in control of high-impact AI actions through explicit review steps, deterministic guardrails, and scope isolation.",
+    "capabilities": [
+      "Human-in-the-loop review workflows",
+      "Deterministic verification engines",
+      "Public/private data boundary isolation",
+      "Explicit uncertainty & refusal behavior",
+      "Reproducible evaluation runs"
+    ],
+    "evidenceProjects": ["calone-calendar", "neptus", "foleide-ai"],
+    "evidenceNote": "CalOne requires user verification before committing AI-extracted calendar events; Foleide AI only indexes curated public evidence."
+  },
+  {
+    "id": "ai-strategy-leadership",
+    "domain": "AI Strategy & Technical Leadership",
+    "maturity": "Founder & Product Lead",
+    "summary": "Translating business problems into prioritized roadmaps, pragmatic architectures, and measurable commercial value.",
+    "capabilities": [
+      "Product strategy & roadmapping",
+      "Technical architecture decisions",
+      "Developer mentoring & project leadership",
+      "Unit economics & cost-value trade-offs",
+      "Stakeholder & executive communication"
+    ],
+    "evidenceProjects": ["calone-calendar", "galea-intelligence", "foleide-ai"],
+    "evidenceNote": "Co-founder/product lead of CalOne (1,500+ users), chairman/project lead for OsloMet dev team (Galea AS), former CEO of netSite DA."
+  }
+]

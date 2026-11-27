@@ -1,0 +1,139 @@
+[
+  {
+    "slug": "calone-calendar",
+    "title": "CalOne Calendar",
+    "tagline": "Production student scheduling platform with multimodal AI import, MCP server, and voice/text assistant.",
+    "category": "Production Systems, MCP & Entrepreneurship",
+    "status": "Production (1,500+ active users)",
+    "period": "2022–Present",
+    "featured": true,
+    "highlights": [
+      "1,500+ active users across Trondheim student communities",
+      "Multimodal AI event extraction (text, URLs, images) with human-in-the-loop review",
+      "Live MCP server exposing calendar capabilities to AI agents"
+    ],
+    "stack": ["Python", "React", "REST APIs", "MCP", "PostgreSQL / Supabase", "DigitalOcean (Linux)", "Google Cloud", "Vercel", "GitHub Actions"],
+    "liveUrl": "https://www.calone.com",
+    "sections": {
+      "problem": "Students juggle fragmented schedules across university timetables, exams, student association events, and personal commitments. Manually copying event details from posters, websites, and messages causes friction and missed activities.",
+      "solution": "Built CalOne as a unified plug-and-play calendar platform combining automated semester schedule sync with multimodal AI ingestion, an MCP server for agentic integrations, and a voice/text pilot assistant.",
+      "architecture": "React web and mobile client layer communicating with a Linux-hosted backend on DigitalOcean and managed services on Google Cloud, Vercel, and Supabase. An AI ingestion pipeline parses unstructured text, URLs, and screenshots into schema-validated event proposals, while an MCP server exposes structured read/write calendar tools to external AI agents.",
+      "technicalChallenges": "Handling messy real-world Norwegian and English event posters (ambiguous dates, recurring multi-day orientation schedules), preventing silent hallucinations when creating calendar records, and ensuring calendar generation never regresses on code updates.",
+      "myContribution": "Co-founder, product lead, and hands-on full-stack developer. Owned product strategy, system architecture, technology selection, code reviews, developer follow-up, partnerships with student associations, and end-to-end implementation of the AI import and MCP capabilities.",
+      "technologyStack": "Python, React, REST APIs, Model Context Protocol (MCP), multimodal LLMs, DigitalOcean Linux backend, Google Cloud, Vercel, Supabase, GitHub Actions CI/CD, and automated regression tests.",
+      "evaluation": "Automated GitHub Actions regression suite validating calendar generation after code changes, paired with real-world user review acceptance rates on AI-extracted event proposals.",
+      "results": "Over 1,500 active users in Trondheim, production multimodal AI calendar import in CalOne Mobile, active MCP server for agent interoperability, and a pilot voice/text AI assistant capable of finding free slots and moving appointments.",
+      "lessonsLearned": "Human-in-the-loop UX is a feature, not a compromise: letting users inspect, tweak, and confirm AI-extracted events builds immediate trust and eliminates the cost of occasional extraction ambiguity.",
+      "liveDemo": "Live platform at https://www.calone.com and interactive AI calendar chat demo at https://mobile.calone.com/demo#chat."
+    }
+  },
+  {
+    "slug": "galea-intelligence",
+    "title": "Galea Intelligence",
+    "tagline": "Agentic research workflows, causal analysis, and hindsight-bias-free evaluation for financial & crypto markets.",
+    "category": "Agentic Research & Financial Intelligence",
+    "status": "Active R&D",
+    "period": "2024–Present",
+    "featured": true,
+    "highlights": [
+      "Automated multi-source information gathering & agent orchestration",
+      "Strict temporal cutoffs to prevent look-ahead and hindsight bias",
+      "Systematic LLM evaluation balancing signal quality, latency, and token cost"
+    ],
+    "stack": ["Python", "Multi-Agent Orchestration", "LLM Evaluation", "Structured Outputs", "Quantitative Finance", "Time-Series Backtesting"],
+    "sections": {
+      "problem": "Financial and market research involves high-noise, rapidly changing information where naive LLM summaries suffer from hallucinated citations, unverified claims, and severe hindsight bias during backtesting.",
+      "solution": "Designed agentic research pipelines that separate deterministic data ingestion and quantitative factor modeling from LLM-based synthesis, enforcing strict point-in-time data boundaries and source grounding.",
+      "architecture": "Modular Python pipeline combining scheduled market/news collectors, deterministic quantitative factor calculators, multi-step research agents with structured JSON schemas, and an automated evaluation harness comparing model outputs across cost and accuracy.",
+      "technicalChallenges": "Preventing data leakage and hindsight bias when evaluating LLM reasoning on historical periods, coordinating multiple analytical agents without cascading errors, and controlling token burn across long-context documents.",
+      "myContribution": "Architected and implemented the research orchestration workflows, evaluation methodology, quantitative factor integration (building on MSc Financial Economics thesis, Grade A), and resource-optimization strategies.",
+      "technologyStack": "Python, multi-provider LLM APIs, structured output schemas, quantitative factor models, Git-versioned evaluation datasets, and automated benchmark scripts.",
+      "evaluation": "Point-in-time backtest validation, source-citation verification, and head-to-head model benchmarking across reasoning quality, schema compliance, and cost per analysis.",
+      "results": "Reusable agentic evaluation framework that documents trade-offs between frontier cloud models and faster/cheaper alternatives on complex multi-document financial reasoning.",
+      "lessonsLearned": "Never ask an LLM to do math or enforce temporal integrity that a deterministic engine should own. Separating retrieval, calculation, and synthesis dramatically improves reliability.",
+      "liveDemo": "Architecture walkthrough and methodology notes available on request during technical interviews."
+    }
+  },
+  {
+    "slug": "llm-agent-infrastructure",
+    "title": "LLM Agent Infrastructure",
+    "tagline": "Multi-provider orchestration, request queuing, concurrency control, and token economics across 100M+ tokens.",
+    "category": "AI Operations & Reliability",
+    "status": "Active Engineering System",
+    "period": "2025–Present",
+    "featured": true,
+    "highlights": [
+      "100M+ LLM tokens processed across documented engineering workflows",
+      "Request queuing and rate-limit coordination for concurrent multi-agent runs",
+      "Model routing between frontier, fast, and local LLMs for cost/latency optimization"
+    ],
+    "stack": ["Python", "TypeScript", "Multi-Provider LLM Routing", "Local LLMs", "Async Queues", "Rate Limiting", "Linux / Cloud"],
+    "sections": {
+      "problem": "Running parallel AI agents against real-world APIs quickly hits strict rate limits, unpredictable latency spikes, silent retries, and runaway token bills if left uncoordinated.",
+      "solution": "Built an operational layer for multi-agent execution featuring centralized request queuing, provider-agnostic model routing, concurrency caps, and token/cost telemetry.",
+      "architecture": "Async worker/queue architecture mediating between agent tasks and multiple LLM providers (cloud frontier models, fast tier models, and local inference), with structured retry policies, circuit breakers, and usage logging.",
+      "technicalChallenges": "Coordinating concurrent subagents without starving high-priority interactive requests, normalizing tool-calling schemas across different model providers, and balancing context window size against marginal quality gains.",
+      "myContribution": "Designed and built the queuing, routing, and usage-tracking workflows; measured real-world token economics across 100M+ processed tokens to inform pragmatic model-selection policies.",
+      "technologyStack": "Python, TypeScript, async task queues, provider-agnostic LLM adapters, local LLM runtimes, and structured telemetry logs.",
+      "evaluation": "Measured throughput, rate-limit error reduction, latency distributions, and cost-per-completed-task across different model routing tiers.",
+      "results": "Stable concurrent multi-agent execution under strict API limits and concrete engineering playbooks for optimizing token spend without sacrificing output quality.",
+      "lessonsLearned": "AI reliability is mostly classic distributed-systems engineering: bounded queues, idempotent retries, clear timeouts, and explicit cost budgets matter more than prompt cleverness.",
+      "liveDemo": "Design patterns and architectural diagrams documented in this portfolio."
+    }
+  },
+  {
+    "slug": "neptus",
+    "title": "Neptus",
+    "tagline": "Hybrid AI combining deterministic domain calculation engines, structured knowledge graphs, and MCP.",
+    "category": "Knowledge Engineering & Hybrid AI",
+    "status": "Architecture & Prototype",
+    "period": "2025–Present",
+    "featured": false,
+    "highlights": [
+      "Hybrid architecture pairing deterministic computation with LLM interfaces",
+      "Structured domain graph modeling for explainable reasoning",
+      "MCP tool exposure so agents query verified facts instead of guessing"
+    ],
+    "stack": ["TypeScript", "Python", "Knowledge Graphs", "Deterministic Engines", "MCP", "LLM Integration"],
+    "sections": {
+      "problem": "Purely generative AI systems struggle with strict domain rules, repeatable calculations, and auditable provenance when modeling complex impact or domain relationships.",
+      "solution": "Combined a deterministic calculation and graph-query layer with an MCP-connected LLM interface so natural-language queries translate into verifiable, reproducible computations.",
+      "architecture": "Three-layer hybrid design: (1) structured domain graph and deterministic rule engine, (2) read-only MCP tool layer enforcing input validation, and (3) LLM orchestration layer that explains results with explicit provenance.",
+      "technicalChallenges": "Designing clean boundaries between fuzzy natural-language intent and rigid deterministic schemas while keeping tool contracts concise enough for reliable LLM tool calling.",
+      "myContribution": "Conceived the domain model, deterministic computation boundaries, and MCP tool contract architecture.",
+      "technologyStack": "TypeScript, Python, graph data structures, deterministic rule modules, and Model Context Protocol (MCP).",
+      "evaluation": "Unit-tested deterministic engine outputs paired with tool-call schema validation tests ensuring zero ungrounded numerical claims.",
+      "results": "Demonstrated repeatable, auditable hybrid AI pattern directly transferable to enterprise and industrial decision-support systems.",
+      "lessonsLearned": "When precision matters, make the LLM the translator and narrator — never the calculator.",
+      "liveDemo": "Live read-only MCP pattern demonstrated directly on foleide.com via /api/mcp."
+    }
+  },
+  {
+    "slug": "foleide-ai",
+    "title": "Foleide AI",
+    "tagline": "Evidence-grounded personal knowledge assistant, Job Fit Analyzer, and read-only MCP server powering foleide.com.",
+    "category": "Interactive Professional Knowledge System",
+    "status": "Live on foleide.com",
+    "period": "2026–Present",
+    "featured": true,
+    "highlights": [
+      "Answers recruiter & engineering questions strictly from curated public evidence",
+      "Built-in Job Fit Analyzer matching pasted job descriptions with transparent gap analysis",
+      "Public read-only MCP JSON-RPC endpoint at /api/mcp"
+    ],
+    "stack": ["Next.js", "TypeScript", "Tailwind CSS", "Evidence Retrieval", "MCP JSON-RPC", "Vercel"],
+    "liveUrl": "/chat",
+    "sections": {
+      "problem": "Static PDF resumes force hiring managers to hunt for proof of hands-on AI capability and rarely reveal how a candidate's experience maps to a specific role's requirements — including honest gaps.",
+      "solution": "Built Foleide AI directly into foleide.com: an evidence-grounded knowledge assistant, an interactive Job Fit Analyzer, and a read-only MCP server that external AI agents can query.",
+      "architecture": "Curated public JSON knowledge base (profile, skills, projects, experience, education, evidence chunks) indexed by a deterministic retrieval & scoring engine in Next.js App Router API routes (/api/chat and /api/mcp), with optional LLM synthesis when configured.",
+      "technicalChallenges": "Preventing fabricated qualifications by enforcing strict evidence-threshold refusals ('I don't have sufficient evidence to answer that') and keeping private/personal data completely outside the repository.",
+      "myContribution": "Designed and built the entire application, curated evidence schema, Job Fit Analyzer scoring rubric, accessible UI, and read-only MCP JSON-RPC endpoint.",
+      "technologyStack": "Next.js (App Router), TypeScript, Tailwind CSS, semantic HTML/CSS (native color-scheme & light-dark()), Vercel hosting, and JSON-RPC 2.0 MCP endpoint.",
+      "evaluation": "Tested against representative recruiter queries, out-of-scope refusal probes (ensuring no hallucinated credentials), and real Norwegian tech leadership job descriptions.",
+      "results": "Interactive portfolio that demonstrates AI engineering, architectural discipline, and honest self-assessment through direct hands-on use.",
+      "lessonsLearned": "A fast, deterministic evidence layer beats heavy RAG infrastructure for curated personal knowledge bases — zero latency, zero hallucinated claims, and trivial to audit.",
+      "liveDemo": "Try it live right now at /chat or query /api/mcp."
+    }
+  }
+]

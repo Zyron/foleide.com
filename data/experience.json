@@ -1,0 +1,110 @@
+[
+  {
+    "id": "calone",
+    "role": "Co-Founder, Product Lead & Full-Stack Developer",
+    "organization": "CalOne Calendar",
+    "period": "2022–Present",
+    "location": "Trondheim, Norway",
+    "url": "https://www.calone.com",
+    "category": "founding",
+    "summary": "Built and operate a student scheduling platform serving 1,500+ active users, leading product strategy, architecture, AI features, and developer collaboration.",
+    "achievements": [
+      "Owned product direction, system architecture, technology choices, code reviews, and developer coordination.",
+      "Designed and shipped multimodal AI calendar import (free text, URLs, images) with human-in-the-loop verification.",
+      "Built a live MCP server exposing calendar actions to AI agents and launched a pilot voice/text AI assistant.",
+      "Operates Linux backend on DigitalOcean plus Google Cloud, Vercel, and Supabase with GitHub Actions CI/CD."
+    ]
+  },
+  {
+    "id": "galea",
+    "role": "Chairman & Project Lead (Galea Games)",
+    "organization": "Galea AS",
+    "period": "Early-stage Venture",
+    "location": "Norway",
+    "category": "leadership",
+    "summary": "Client lead and project manager for an external team of four OsloMet IT students building a web-based financial simulation game.",
+    "achievements": [
+      "Defined target audience, business goals, and functional requirements together with the development team.",
+      "Led weekly progress, architecture, and deliverable reviews through final project delivery."
+    ]
+  },
+  {
+    "id": "enry",
+    "role": "Chairman & Product Developer",
+    "organization": "Enry / Mexicano (NTNUI Padel)",
+    "period": "Active",
+    "location": "Trondheim, Norway",
+    "url": "https://mexicano.ntnuipadel.no",
+    "category": "founding",
+    "summary": "Built and operate Mexicano for NTNUI Padel, a mobile tournament platform automating match rounds, live scoring, and leaderboards.",
+    "achievements": [
+      "Eliminated manual tournament administration for 100+ active padel players in Trondheim.",
+      "Combined board leadership (Padel lead 2021–2025) with pragmatic digital product delivery."
+    ]
+  },
+  {
+    "id": "bi-berkeley",
+    "role": "Doctoral Research Fellow & Visiting Scholar",
+    "organization": "BI Norwegian Business School & UC Berkeley",
+    "period": "2010–2014",
+    "location": "Oslo, Norway & Berkeley, CA, USA",
+    "category": "research",
+    "summary": "Completed 64 ECTS of PhD coursework in Innovation and Entrepreneurship and spent three years at UC Berkeley in the Silicon Valley startup ecosystem.",
+    "achievements": [
+      "Audited Haas School of Business MBA courses (Opportunity Recognition, Venture Capital) and CS courses (CS160, CS169) at UC Berkeley.",
+      "Launched action-research entrepreneurship initiatives (Galea, Sprun, Neptus) and taught student seminars on quantitative investing and impact assessment.",
+      "Board member of Berkeley Rotary Club (2014) and founding board member of Humanities & Social Science Association at UC Berkeley."
+    ]
+  },
+  {
+    "id": "optaros",
+    "role": "IT Consulting Intern (Gründerskolen)",
+    "organization": "Optaros",
+    "period": "Spring 2006",
+    "location": "Boston, MA, USA",
+    "category": "commercial",
+    "summary": "Conducted SaaS market analysis and participated in Web 2.0 development at a Boston IT consultancy alongside Boston University's entrepreneurship program.",
+    "achievements": [
+      "Assessed market potential for Support-as-a-Service and presented findings to senior management and 50 employees.",
+      "Contributed to Web 2.0 software development deliverables."
+    ]
+  },
+  {
+    "id": "netsite",
+    "role": "Co-Founder & Managing Director",
+    "organization": "netSite DA",
+    "period": "2004–",
+    "location": "Ålesund, Norway",
+    "category": "founding",
+    "summary": "Founded an IT consulting company with five fellow computer science students, combining client delivery with finance, sales, and operations.",
+    "achievements": [
+      "Delivered CMS migration consultancy for The Norwegian Coastal Administration (Kystverket, 2004).",
+      "Generated over 100,000 NOK in revenue within the first six months of operation."
+    ]
+  },
+  {
+    "id": "b2b-sales",
+    "role": "B2B Sales & Customer Consulting",
+    "organization": "Saga Communications, NetCom Ucan2, Hafslund Security",
+    "period": "2006–2008",
+    "location": "Oslo, Norway",
+    "category": "commercial",
+    "summary": "Hands-on B2B and direct sales roles building commercial grit, consultative selling, and negotiation skills.",
+    "achievements": [
+      "Booked and conducted B2B sales meetings across Eastern Norway (Saga Communications / NewPhone Norway).",
+      "Awarded Best Part-Time Seller in both 2007 and 2008 at NetCom Ucan2."
+    ]
+  },
+  {
+    "id": "netparadise",
+    "role": "Web Developer & Designer",
+    "organization": "NetParadise AS",
+    "period": "1996–1998",
+    "location": "Oslo, Norway",
+    "category": "engineering",
+    "summary": "Early Norwegian dot-com web developer headhunted at age 16 to build interactive web applications, games, and hosted services.",
+    "achievements": [
+      "Built interactive web applications, debugged scripts, and administered hosting infrastructure."
+    ]
+  }
+]

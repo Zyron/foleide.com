@@ -1,0 +1,66 @@
+[
+  {
+    "id": "ev-calone-prod",
+    "title": "CalOne Calendar – Production AI & MCP Server",
+    "source": "CalOne Case Study (/projects/calone-calendar)",
+    "url": "/projects/calone-calendar",
+    "tags": ["calone", "production", "ai", "llm", "multimodal", "mcp", "react", "python", "users", "leadership", "product", "architecture", "digitalocean", "gcp", "google cloud", "vercel", "supabase", "github actions", "ci/cd", "testing", "human-in-the-loop"],
+    "content": "Since 2022, Lars has co-founded and led CalOne Calendar (calone.com), a digital scheduling platform with 1,500+ active users in Trondheim. He shipped multimodal AI calendar import (text, links, images) with human-in-the-loop user verification, built a live MCP server exposing calendar functionality to AI agents, and launched a pilot voice/text AI assistant. He manages product strategy, architecture, code reviews, developer follow-up, Linux backend on DigitalOcean, Google Cloud, Vercel, Supabase, and GitHub Actions CI/CD."
+  },
+  {
+    "id": "ev-galea-research",
+    "title": "Galea Intelligence – Agentic Research & Evaluation",
+    "source": "Galea Intelligence Case Study (/projects/galea-intelligence)",
+    "url": "/projects/galea-intelligence",
+    "tags": ["galea", "agent", "agents", "multi-agent", "orchestration", "evaluation", "benchmark", "hindsight", "bias", "finance", "crypto", "causal", "python", "research"],
+    "content": "In Galea Intelligence, Lars built agentic research workflows for financial and crypto markets focusing on automated information gathering, agent orchestration, systematic LLM evaluation, source validation, and strict point-in-time boundaries to prevent hindsight bias while balancing quality, latency, and cost."
+  },
+  {
+    "id": "ev-llm-infra",
+    "title": "LLM Agent Infrastructure – 100M+ Tokens & Queue Coordination",
+    "source": "LLM Agent Infrastructure Case Study (/projects/llm-agent-infrastructure)",
+    "url": "/projects/llm-agent-infrastructure",
+    "tags": ["infrastructure", "tokens", "100m", "queue", "rate limit", "concurrency", "multi-provider", "local llm", "cost", "routing", "reliability", "agents", "operations", "cloud"],
+    "content": "Across documented engineering workflows totaling 100M+ LLM tokens, Lars engineered multi-provider LLM infrastructure with centralized request queuing, concurrency caps under strict API rate limits, routing across frontier/fast/local models, and cost optimization."
+  },
+  {
+    "id": "ev-neptus-hybrid",
+    "title": "Neptus – Hybrid Deterministic & Generative AI",
+    "source": "Neptus Case Study (/projects/neptus)",
+    "url": "/projects/neptus",
+    "tags": ["neptus", "hybrid", "deterministic", "knowledge graph", "mcp", "hallucination", "audit", "governance", "reproducibility"],
+    "content": "Neptus demonstrates a hybrid AI architecture combining deterministic calculation engines and structured knowledge graphs with an MCP tool layer, ensuring LLMs act as translators and narrators rather than unverified calculators."
+  },
+  {
+    "id": "ev-leadership-teams",
+    "title": "Technical Leadership, Project Management & Founding",
+    "source": "Experience Timeline (/experience)",
+    "url": "/experience",
+    "tags": ["leadership", "team", "lead", "management", "galea", "oslomet", "netsite", "kystverket", "enry", "mexicano", "padel", "gamedev", "startup", "founder", "entrepreneur", "ceo", "chairman"],
+    "content": "Lars's leadership experience spans co-founding and leading product/engineering at CalOne (1,500+ users), serving as Chairman and project lead for four OsloMet IT students building a web-based financial game (Galea AS), founding and managing IT consultancy netSite DA (delivering a CMS migration for Kystverket with >100k NOK revenue in 6 months), building Mexicano for NTNUI Padel (100+ users), leading GameDev NTNU (2024–), and serving as deputy member of the NTNU Board of Directors (2018–2019)."
+  },
+  {
+    "id": "ev-commercial-international",
+    "title": "Commercialization, B2B Sales & International Experience",
+    "source": "Experience & Education (/experience)",
+    "url": "/experience",
+    "tags": ["sales", "b2b", "commercial", "business", "cbo", "export", "marketing", "usa", "boston", "berkeley", "silicon valley", "spain", "spanish", "english", "norwegian", "swedish", "international", "optaros", "tto", "startup", "licensing"],
+    "content": "Lars combines engineering with commercial training and international exposure: MSc Economics & Business Administration (NHH), MSc Financial Economics (NTNU, Grade A thesis), two MSc degrees in Innovation & Entrepreneurship (UiO avg A, NTNU), BSc Export Marketing, 3 years as Visiting Scholar at UC Berkeley (2011–2014), Gründerskolen at Boston University (avg A) + Optaros IT consulting internship in Boston (2006), 1 year living in Spain, B2B sales at Saga Communications, and Top Part-Time Seller at NetCom (2007–2008). Languages: Norwegian (native), English (fluent), Spanish (proficient), Swedish/Danish (working proficiency)."
+  },
+  {
+    "id": "ev-education-science",
+    "title": "Academic Breadth – 7 Master's Degrees & 1,700+ ECTS",
+    "source": "Education & Research (/education)",
+    "url": "/education",
+    "tags": ["education", "master", "masters", "ects", "ntnu", "nhh", "uio", "bi", "phd", "molecular medicine", "crispr", "chemistry", "biotechnology", "informatics", "computer science", "finance", "science", "health", "healthcare", "helse"],
+    "content": "Lars holds 7 Master's degrees and 2 Bachelor's degrees (1,700+ ECTS): MSc Molecular Medicine (NTNU 2026, CRISPRi/cancer/NGS), MSc Financial Economics (NTNU 2024, Grade A), MSc Industrial Chemistry & Biotechnology / Sivilingeniør (NTNU 2024), MSc Entrepreneurship, Innovation & Society (NTNU 2023, IT modernization thesis), MSc Informatics (NTNU 2021), MSc Economics & Business Administration / Siviløkonom (NHH 2017), MSc Innovation & Entrepreneurship (UiO 2008, avg A), BSc Export Marketing (2005), BSc Computer Science Engineering (2002), plus 64 ECTS PhD coursework at BI."
+  },
+  {
+    "id": "ev-honest-gaps",
+    "title": "Transparent Scope & Known Gaps",
+    "source": "Evidence Audit (/ai)",
+    "url": "/ai",
+    "tags": ["azure", "aws", "kubernetes", "erp", "crm", "sap", "eu ai act", "gdpr", "gap", "gaps", "weakness", "limitations", "enterprise", "availability", "january 2027", "trondheim"],
+    "content": "For transparency: Lars has hands-on cloud experience with DigitalOcean (Linux), Google Cloud, Vercel, and Supabase, but does not claim prior production experience with Microsoft Azure / Entra ID, large-scale SAP/ERP enterprise integrations, or multi-year formal line-management of large corporate engineering departments. He is based in Trondheim and available for full-time roles starting January 2027."
+  }
+]

@@ -1,0 +1,62 @@
+{
+  "name": "Lars Rune Føleide",
+  "shortName": "Lars Føleide",
+  "brandTitle": "Engineering intelligence. Creating impact.",
+  "roles": "AI Engineer · Software Architect · Technology Entrepreneur",
+  "tagline": "Building intelligent systems at the intersection of technology, science, and business.",
+  "location": "Trondheim, Norway",
+  "availability": "Available for full-time leadership & engineering roles from January 2027 (Trondheim, Oslo, or hybrid/international).",
+  "email": "lars.foleide@gmail.com",
+  "phone": "+47 98 45 44 99",
+  "website": "https://foleide.com",
+  "links": {
+    "calone": "https://www.calone.com",
+    "mexicano": "https://mexicano.ntnuipadel.no",
+    "github": "https://github.com/zyron",
+    "linkedin": "https://www.linkedin.com/in/larsfoleide"
+  },
+  "metrics": [
+    {
+      "value": "7",
+      "label": "Master's degrees",
+      "detail": "Informatics, Molecular Medicine, Industrial Chemistry & Biotech, Financial Economics, MSc Econ & Bus Admin (NHH), 2x Innovation & Entrepreneurship"
+    },
+    {
+      "value": "1,700+",
+      "label": "ECTS credits",
+      "detail": "Spanning computer science, molecular biology, process engineering, finance, and entrepreneurship"
+    },
+    {
+      "value": "100M+",
+      "label": "LLM tokens processed",
+      "detail": "Documented multi-agent, evaluation, and production LLM workflows"
+    },
+    {
+      "value": "30",
+      "label": "Years programming",
+      "detail": "Hands-on software engineering since 1996 across web, backend, data, and AI systems"
+    }
+  ],
+  "pillars": [
+    {
+      "title": "Engineering",
+      "description": "Hands-on full-stack, Python, React, API, and cloud architecture. Ships production systems with CI/CD and automated tests."
+    },
+    {
+      "title": "Intelligence",
+      "description": "Production multimodal LLMs, MCP servers, multi-agent orchestration, structured outputs, and systematic model evaluation."
+    },
+    {
+      "title": "Science",
+      "description": "Rigorous experimental method, causal thinking, bioinformatics, and hindsight-bias prevention grounded in graduate research."
+    },
+    {
+      "title": "Business",
+      "description": "MSc Financial Economics, MSc Economics & Business Administration (NHH), B2B sales, and product commercialization."
+    },
+    {
+      "title": "Leadership",
+      "description": "Co-founder, product lead, chairman, and project leader guiding developers, boards, and cross-functional organizations."
+    }
+  ]
+}

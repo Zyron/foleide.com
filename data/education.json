@@ -1,0 +1,94 @@
+{
+  "summary": "7 Master's degrees, 2 Bachelor's degrees, 1,700+ ECTS credits, 64 ECTS PhD coursework, and 3+ years as Visiting Scholar at UC Berkeley.",
+  "degrees": [
+    {
+      "degree": "MSc in Molecular Medicine",
+      "institution": "NTNU – Norwegian University of Science and Technology",
+      "year": "2026",
+      "domain": "Life Sciences & Bioinformatics",
+      "highlight": "Master's thesis on CRISPRi-based disruption of CTCF sites in cancer cells; coursework in NGS bioinformatics, medical genetics, and patenting."
+    },
+    {
+      "degree": "MSc in Financial Economics",
+      "institution": "NTNU – Norwegian University of Science and Technology",
+      "year": "2024",
+      "domain": "Finance & Econometrics",
+      "highlight": "Grade A on master's thesis: empirical study of value investing and the Fama-French five-factor model in the US market."
+    },
+    {
+      "degree": "MSc in Industrial Chemistry and Biotechnology (Sivilingeniør)",
+      "institution": "NTNU – Norwegian University of Science and Technology",
+      "year": "2024",
+      "domain": "Industrial & Process Engineering",
+      "highlight": "5-year integrated engineering degree covering process engineering, applied data science, systems biology, and sustainable chemical processes."
+    },
+    {
+      "degree": "MSc in Entrepreneurship, Innovation and Society",
+      "institution": "NTNU – Norwegian University of Science and Technology",
+      "year": "2023",
+      "domain": "Innovation & IT Modernization",
+      "highlight": "Master's thesis on IT modernization and shared technological infrastructure governance across large volunteer organizations (NTNUI)."
+    },
+    {
+      "degree": "MSc in Informatics",
+      "institution": "NTNU – Norwegian University of Science and Technology",
+      "year": "2021",
+      "domain": "Computer Science",
+      "highlight": "Advanced Software Design, Software Security, Cognitive Architectures, Graphics & Visualization, and Interaction Design."
+    },
+    {
+      "degree": "MSc in Economics and Business Administration (Siviløkonom)",
+      "institution": "NHH – Norwegian School of Economics",
+      "year": "2017",
+      "domain": "Business, Strategy & Finance",
+      "highlight": "247.5 ECTS completed across Financial Economics, Strategy & Leadership, Negotiations, and Business Valuation."
+    },
+    {
+      "degree": "MSc in Innovation and Entrepreneurship",
+      "institution": "University of Oslo (UiO)",
+      "year": "2008",
+      "domain": "Entrepreneurship & Commercialization",
+      "highlight": "Average grade A (4.83/5.00); Grade A on thesis analyzing networked business models and e-commerce strategies."
+    },
+    {
+      "degree": "BSc in Export Marketing",
+      "institution": "NTNU Ålesund (formerly Ålesund University College)",
+      "year": "2005",
+      "domain": "International Business & Marketing",
+      "highlight": "Bachelor's thesis applying Rogers' Diffusion of Innovations and Geoffrey Moore's Crossing the Chasm to open-source technology adoption."
+    },
+    {
+      "degree": "BSc in Computer Science Engineering (Dataingeniør)",
+      "institution": "NTNU Ålesund (formerly Ålesund University College)",
+      "year": "2002",
+      "domain": "Computer Engineering",
+      "highlight": "Distributed systems, network security, databases, and C#/.NET multi-functional browser thesis."
+    }
+  ],
+  "researchAndInternational": [
+    {
+      "title": "Doctoral Research Fellow – Innovation & Entrepreneurship",
+      "institution": "BI Norwegian Business School",
+      "period": "2010–2014",
+      "detail": "64 ECTS completed at PhD level covering research design, multivariate statistics, time-series econometrics, and industrial dynamics."
+    },
+    {
+      "title": "Visiting Scholar",
+      "institution": "University of California, Berkeley",
+      "period": "2011–2014",
+      "detail": "Three years in the Silicon Valley entrepreneurship ecosystem; audited MBA courses at Haas School of Business and CS160/CS169."
+    },
+    {
+      "title": "Gründerskolen (Advanced Entrepreneurship Program)",
+      "institution": "Boston University, USA",
+      "period": "Spring 2006",
+      "detail": "30 ECTS with average grade A, paired with an IT consulting internship at Optaros in Boston."
+    }
+  ],
+  "leadershipAndCommunity": [
+    "Leader of GameDev NTNU (2024–Present; board member 2019–2024)",
+    "Deputy Board Member, NTNU Board of Directors (2018–2019) & NTNU Student Parliament (2015–2019)",
+    "Board Member & Padel Lead, NTNUI Tennis (2021–2025; built operations for 100+ members) and NTNUI Squash (2017–2024)",
+    "Long-time volunteer at JavaZone & NDC (Norwegian Developer Conference), 2016–2026"
+  ]
+}

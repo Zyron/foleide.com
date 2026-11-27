@@ -1,9 +1,6 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# foleide.com — Agent Guidelines
 
-## This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
+- **Truthfulness & Evidence:** Every competency, metric, and project claim must be backed by curated public data in `data/*.json`. Never fabricate credentials, Azure experience, or private/personal details.
+- **Privacy Boundary:** `data/evidence.json` is served publicly via `/api/chat` and `/api/mcp`. Never commit private chats, health records, addresses, or confidential client documents.
+- **Modern Web Standards:** Keep native `color-scheme: light dark` + `light-dark()` tokens in `app/globals.css`, semantic `<nav>` with `aria-current="page"`, and native `<details>` accordions (no headings inside `<summary>`).
+- **Verification:** Always run `npx tsc --noEmit && npm run lint && npm run build` before committing or deploying.
