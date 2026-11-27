@@ -16,11 +16,11 @@ const SAMPLE_QUESTIONS = [
   "Does Lars have experience building multi-agent AI systems?",
   "What has Lars shipped in production with CalOne and MCP?",
   "What is Lars's technical leadership and commercial background?",
-  "What are Lars's transparent skill gaps (e.g. Azure or SAP)?",
+  "How does Lars approach AI evaluation, grounding, and reliability?",
 ];
 
-const SAMPLE_JD = `Tech Lead / Lead AI Engineer — Industrial AI Unit
-We are building a new AI unit from scratch. Responsibilities include leading a small development team, setting target architecture, shipping LLM/agentic workflows and MCP integrations in Python, establishing CI/CD and AI evaluation, and collaborating with group IT on cloud (Azure preferred) and GDPR/EU AI Act governance.`;
+const SAMPLE_JD = `Tech Lead / Lead AI Engineer
+We are building an applied AI team to design target architecture, ship production LLM/agentic workflows and MCP integrations in Python and TypeScript, establish CI/CD and automated AI evaluation, and collaborate with engineering and business stakeholders on scalable cloud operations and responsible AI governance.`;
 
 export function FoleideAIClient() {
   const [tab, setTab] = useState<"chat" | "fit">("chat");

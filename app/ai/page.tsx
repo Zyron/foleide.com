@@ -19,8 +19,9 @@ export default function AIExpertisePage() {
           AI Competency Framework
         </h1>
         <p className="text-base" style={{ color: "var(--text-muted)" }}>
-          Rather than listing unverified buzzwords, every capability below is linked directly to shipped
-          systems, documented R&amp;D, and an explicit maturity level.
+          Every competency presented here is grounded in practical engineering experience, documented
+          projects, and real-world system development. Explore the technical case studies for
+          implementation details, architecture decisions, and results.
         </p>
       </header>
 
@@ -83,22 +84,6 @@ export default function AIExpertisePage() {
           </section>
         ))}
       </div>
-
-      <section
-        className="p-6 rounded-2xl border space-y-2"
-        style={{ borderColor: "var(--border)", backgroundColor: "var(--surface-subtle)" }}
-      >
-        <h2 className="text-base font-bold" style={{ color: "var(--text)" }}>
-          Transparency Note on Enterprise Scope
-        </h2>
-        <p className="text-sm" style={{ color: "var(--text-muted)" }}>
-          All claims on foleide.com reflect actual hands-on work. Production cloud operations cover{" "}
-          <strong style={{ color: "var(--text)" }}>DigitalOcean (Linux), Google Cloud, Vercel, and Supabase</strong>.
-          No prior production claim is made for Microsoft Azure / Entra ID or large-scale SAP/ERP migrations;
-          instead, strong software architecture, API, and cloud fundamentals provide a fast ramp-up alongside
-          enterprise IT teams.
-        </p>
-      </section>
     </div>
   );
 }
