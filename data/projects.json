@@ -28,6 +28,90 @@
     }
   },
   {
+    "slug": "netdashboard",
+    "title": "NetDashboard",
+    "tagline": "Quantitative financial research and analytics platform combining multifactor equity models, systematic portfolio construction, and backtesting to 2000.",
+    "category": "Quantitative Finance & Data Engineering",
+    "status": "Active Research Platform",
+    "period": "2024–Present",
+    "featured": true,
+    "highlights": [
+      "Multifactor equity ranking models with monthly rebalancing and point-in-time data integrity",
+      "Historical simulation extending back to February 2000 with full risk metrics (Sharpe, Sortino, Calmar)",
+      "Reproducible versioned model runs with commit IDs separating historical backtests from live forward tracking"
+    ],
+    "stack": ["Python", "Quantitative Finance", "Multifactor Models", "Time-Series Backtesting", "Statistical Testing", "Interactive Dashboards"],
+    "liveUrl": "https://www.netdashboard.com",
+    "sections": {
+      "problem": "Quantitative investment research often suffers from unversioned scripts, hidden look-ahead bias, inconsistent benchmark comparisons, and opaque performance attribution across factor models.",
+      "solution": "Built NetDashboard within the Galea research ecosystem as a structured, reproducible analytics platform for multifactor equity modeling, systematic portfolio construction, risk analytics, and forward model comparison.",
+      "architecture": "Automated data ingestion and point-in-time factor computation pipeline in Python feeding versioned portfolio construction engines, risk-metric evaluators, and an interactive web dashboard exposing holdings, transactions, and benchmark comparisons.",
+      "technicalChallenges": "Enforcing strict temporal integrity across 25+ years of financial data, avoiding survivorship and look-ahead bias, and communicating statistical significance transparently when comparing blended models.",
+      "myContribution": "Architected the multifactor models (building on MSc Financial Economics research), built the backtesting and portfolio evaluation pipeline, and implemented the interactive dashboard and model-versioning workflow.",
+      "technologyStack": "Python, quantitative factor engines, statistical significance testing, Git-versioned model runs, automated scheduling, and interactive web visualization.",
+      "evaluation": "Evaluated using Sharpe, Sortino, Calmar, Information Ratio, drawdown profiles, profit factor, and explicit statistical significance tests — clearly distinguishing historical backtesting from post-activation live forward tracking.",
+      "results": "Live quantitative analytics platform at netdashboard.com supporting reproducible factor research and serving as the technical foundation for the developing NetQuants service.",
+      "lessonsLearned": "Reproducibility — commit-stamped model versions, transparent statistical caveats, and strict point-in-time boundaries — matters more than chasing headline backtest numbers.",
+      "liveDemo": "Explore live dashboards at https://www.netdashboard.com."
+    }
+  },
+  {
+    "slug": "mexicano-americano",
+    "title": "Mexicano & Americano Tournament Platform",
+    "tagline": "Algorithmic padel tournament platform built for NTNUI Padel and generalized into a free, account-free web application.",
+    "category": "Sports Technology & Algorithmic Optimization",
+    "status": "Live Production (2026)",
+    "period": "2026–Present",
+    "featured": true,
+    "highlights": [
+      "Automated Americano and Mexicano match scheduling with Elo-based ratings and historical seeding",
+      "Dynamic handling of substitutes, late arrivals, and no-shows with automatic backups and recovery",
+      "Real-time multi-device sync, interactive TV scoreboards, and QR-based mobile score reporting"
+    ],
+    "stack": ["TypeScript", "React", "Combinatorial Optimization", "Elo Rating", "Real-Time Sync", "QR & TV UI"],
+    "liveUrl": "https://americano.ntnuipadel.no",
+    "sections": {
+      "problem": "Running weekly padel tournaments for clubs involves constant friction: uneven matchups, late arrivals, mid-tournament player dropouts, manual score collection, and paid apps that require accounts for every participant.",
+      "solution": "Built a browser-based tournament platform tailored for NTNUI Padel (mexicano.ntnuipadel.no) and generalized it into a free, zero-registration platform (americano.ntnuipadel.no) for clubs and organizers.",
+      "architecture": "Client-responsive web application combining combinatorial match-scheduling algorithms, Elo rating updates, real-time state synchronization across organizer devices, participant QR score entry, and live TV leaderboard views.",
+      "technicalChallenges": "Maintaining balanced pairings and fair point progression when players join late, substitute mid-session, or drop out — while keeping state resilient through automatic version snapshots and recovery.",
+      "myContribution": "Conceived, designed, engineered, and deployed both the NTNUI Padel Mexicano edition and the generalized Americano platform based on multi-year operational experience leading padel at NTNUI Tennis.",
+      "technologyStack": "TypeScript, React, combinatorial scheduling algorithms, Elo rating calculations, real-time synchronization, QR workflows, and browser-based persistence with automated backups.",
+      "evaluation": "Validated directly in live club tournaments with real players, iterating rapidly on organizer ergonomics, score-entry speed, and recovery from mid-session roster changes.",
+      "results": "Two live production web applications used without account friction, replacing manual tournament spreadsheets and demonstrating end-to-end product generalization from one club to a broader audience.",
+      "lessonsLearned": "Removing onboarding friction (zero sign-up, instant QR access) and handling messy real-world edge cases (no-shows and substitutes) drive adoption far more than extra settings menus.",
+      "liveDemo": "Try both live applications at https://mexicano.ntnuipadel.no and https://americano.ntnuipadel.no."
+    }
+  },
+  {
+    "slug": "valg-info",
+    "title": "Valg.info",
+    "tagline": "Independent, politically neutral civic technology platform integrating official Norwegian and international election datasets.",
+    "category": "Civic Technology & Data Engineering",
+    "status": "Live Public Platform",
+    "period": "2025–Present",
+    "featured": true,
+    "highlights": [
+      "Official historical election results across nearly all Norwegian municipalities",
+      "Documented data sources and neutral, source-grounded editorial methodology",
+      "International election calendars, municipal comparisons, and clean information architecture"
+    ],
+    "stack": ["TypeScript", "Data Engineering", "Public Datasets", "Information Architecture", "Internationalization"],
+    "liveUrl": "https://www.valg.info",
+    "sections": {
+      "problem": "Official election results, municipal historical comparisons, and verified policy sources are fragmented across government portals, making neutral, fact-checked civic comparisons difficult for citizens and researchers.",
+      "solution": "Built Valg.info as an independent, politically neutral public-information platform unifying official election datasets, municipal breakdowns, election calendars, and source-based analysis.",
+      "architecture": "Structured data ingestion and normalization pipeline integrating official electoral records into fast, browsable views with explicit source citations, methodology documentation, and multi-language support.",
+      "technicalChallenges": "Normalizing historical municipal boundaries and party changes across election cycles while preserving strict political neutrality and verifiable provenance for every statistic.",
+      "myContribution": "Designed the information architecture, data-integration workflows, editorial neutrality methodology, and web platform implementation.",
+      "technologyStack": "Modern web frontend, structured public-dataset pipelines, source-citation schemas, and internationalized routing.",
+      "evaluation": "Cross-checked municipal and national figures directly against official Norwegian electoral records with transparent source attribution on every dataset.",
+      "results": "Live civic-information platform covering historical municipal election data across Norway alongside international election calendars.",
+      "lessonsLearned": "In high-trust public-information domains, transparent methodology and verifiable source links are the core product.",
+      "liveDemo": "Explore the live platform at https://www.valg.info."
+    }
+  },
+  {
     "slug": "galea-intelligence",
     "title": "Galea Intelligence",
     "tagline": "Agentic research workflows, causal analysis, and hindsight-bias-free evaluation for financial & crypto markets.",

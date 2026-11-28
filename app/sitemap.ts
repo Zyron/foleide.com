@@ -3,7 +3,7 @@ import { projects } from "@/lib/foleide-ai";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://foleide.com";
-  const staticRoutes = ["", "/ai", "/projects", "/experience", "/education", "/cv", "/chat", "/contact"];
+  const staticRoutes = ["", "/ai", "/projects", "/ventures", "/experience", "/education", "/cv", "/chat", "/contact"];
   const now = new Date();
 
   return [

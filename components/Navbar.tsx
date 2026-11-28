@@ -10,6 +10,7 @@ const NAV_ITEMS = [
   { href: "/", label: "Home" },
   { href: "/ai", label: "AI Expertise" },
   { href: "/projects", label: "Projects" },
+  { href: "/ventures", label: "Ventures" },
   { href: "/experience", label: "Experience" },
   { href: "/education", label: "Education" },
   { href: "/cv", label: "CV" },
