@@ -93,7 +93,7 @@ export function CVViewClient({
       >
         <header className="border-b pb-5" style={{ borderColor: "var(--border)" }}>
           <h1 className="text-3xl font-bold tracking-tight" style={{ color: "var(--text)" }}>
-            {profile.name}
+            {profile.fullName}
           </h1>
           <p className="text-base font-semibold mt-1" style={{ color: "var(--accent)" }}>
             {active.headline}

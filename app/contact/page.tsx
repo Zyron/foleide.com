@@ -4,7 +4,7 @@ import { profile } from "@/lib/foleide-ai";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Get in touch with Lars Rune Føleide for AI Engineering, AI Architecture, Tech Lead, or advisory opportunities.",
+  description: "Get in touch with Lars Føleide for AI Engineering, AI Architecture, Tech Lead, or advisory opportunities.",
 };
 
 export default function ContactPage() {

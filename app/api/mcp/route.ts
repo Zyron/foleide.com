@@ -11,7 +11,7 @@ import {
 const MCP_TOOLS = [
   {
     name: "get_profile",
-    description: "Get Lars Rune Føleide's public executive profile, headline metrics, and availability.",
+    description: "Get Lars Føleide's public executive profile, headline metrics, and availability.",
     inputSchema: { type: "object", properties: {} },
   },
   {

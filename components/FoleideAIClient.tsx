@@ -29,7 +29,7 @@ export function FoleideAIClient() {
       role: "assistant",
       grounded: true,
       content:
-        "Hello! I am Foleide AI — an evidence-grounded knowledge assistant indexing only curated public records of Lars Rune Føleide's AI projects, engineering experience, and education. Ask a technical or leadership question, or switch to the Job Fit Analyzer tab to match a job description.",
+        "Hello! I am Foleide AI — an evidence-grounded knowledge assistant indexing only curated public records of Lars Føleide's AI projects, engineering experience, and education. Ask a technical or leadership question, or switch to the Job Fit Analyzer tab to match a job description.",
       sources: [],
     },
   ]);

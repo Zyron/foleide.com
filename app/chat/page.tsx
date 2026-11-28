@@ -4,7 +4,7 @@ import { FoleideAIClient } from "@/components/FoleideAIClient";
 export const metadata: Metadata = {
   title: "Foleide AI — Knowledge Assistant & Job Fit Analyzer",
   description:
-    "Ask evidence-grounded questions about Lars Rune Føleide's AI engineering work or paste a job description into the Job Fit Analyzer.",
+    "Ask evidence-grounded questions about Lars Føleide's AI engineering work or paste a job description into the Job Fit Analyzer.",
 };
 
 export default function ChatPage() {
