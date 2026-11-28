@@ -62,5 +62,13 @@
     "url": "/ai",
     "tags": ["azure", "aws", "kubernetes", "erp", "crm", "sap", "eu ai act", "gdpr", "gap", "gaps", "weakness", "limitations", "enterprise", "availability", "january 2027", "trondheim"],
     "content": "For transparency: Lars has hands-on cloud experience with DigitalOcean (Linux), Google Cloud, Vercel, and Supabase, but does not claim prior production experience with Microsoft Azure / Entra ID, large-scale SAP/ERP enterprise integrations, or multi-year formal line-management of large corporate engineering departments. He is based in Trondheim and available for full-time roles starting January 2027."
+  },
+  {
+    "id": "ev-netstay",
+    "title": "NetStay – Flexible Stays & Coliving Marketplace",
+    "source": "Ventures (/ventures)",
+    "url": "/ventures",
+    "tags": ["netstay", "marketplace", "full-stack", "oauth", "google", "authentication", "travel", "coliving", "entrepreneurship", "product"],
+    "content": "Lars is building NetStay (netstay.com), a founder-led, early-stage marketplace for flexible furnished stays and coliving, separate from Enry AS. It has live Google sign-in with traveler accounts and a traveler dashboard, filterable search (city, budget, workspace, how social the household is), structured listings, booking requests and a host application flow. It launched with curated demo listings in six destinations while onboarding its first real hosts. netStayCouch, a free non-commercial hospitality layer, is in beta sign-up."
   }
 ]

@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/ventures" },
   title: "Ventures & Products",
   description:
-    "Products, startups, and innovation initiatives built by Lars Føleide across AI, FinTech, Sports Technology, Civic Tech, and HealthTech.",
+    "Products, startups, and innovation initiatives built by Lars Føleide across AI, FinTech, Sports Technology, Civic Tech, HealthTech, and travel marketplaces.",
 };
 
 interface VentureItem {
@@ -104,6 +104,16 @@ const VENTURES: VentureItem[] = [
     urlLabel: "nutrival.com",
   },
   {
+    name: "NetStay",
+    domain: "Travel & Marketplace Engineering",
+    status: "Early-stage Marketplace",
+    cadence: "Curated demo listings · Host onboarding open",
+    summary:
+      "Marketplace for flexible furnished stays and coliving: Google sign-in and traveler accounts, filterable search by budget, workspace and household style, structured listings, booking requests, and a host application flow. netStayCouch adds a non-commercial hospitality layer in beta.",
+    url: "https://www.netstay.com",
+    urlLabel: "netstay.com",
+  },
+  {
     name: "Enry AS",
     domain: "AI Engineering & Innovation",
     status: "Established 2018 (Trondheim)",
@@ -129,7 +139,7 @@ const DISCIPLINE_MAP = [
   { discipline: "Informatics & Computer Science", appliedIn: "CalOne Calendar, LLM Agent Infrastructure, Mexicano & Americano, Valg.info" },
   { discipline: "Financial Economics & Business (NHH)", appliedIn: "NetDashboard, NetQuants, Galea Intelligence, Galea Games" },
   { discipline: "Molecular Medicine & Biotechnology", appliedIn: "Nutrival (experimental protocols, measurement, scientific rigor)" },
-  { discipline: "Innovation & Entrepreneurship", appliedIn: "End-to-end product design, user adoption, and commercialization across ventures" },
+  { discipline: "Innovation & Entrepreneurship", appliedIn: "End-to-end product design, user adoption, and commercialization across ventures, including NetStay's marketplace and service-fee model" },
 ];
 
 export default function VenturesPage() {
@@ -144,7 +154,7 @@ export default function VenturesPage() {
         </h1>
         <p className="text-base" style={{ color: "var(--text-muted)" }}>
           Software products, research platforms, and entrepreneurial initiatives built across AI, FinTech,
-          Sports Technology, Civic Tech, and HealthTech. For deep architecture case studies, see{" "}
+          Sports Technology, Civic Tech, HealthTech, and travel marketplaces. For deep architecture case studies, see{" "}
           <Link href="/projects" className="font-semibold underline" style={{ color: "var(--accent)" }}>
             /projects
           </Link>
