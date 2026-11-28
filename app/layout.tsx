@@ -57,7 +57,7 @@ const personJsonLd = {
   worksFor: {
     "@type": "Organization",
     name: "Enry AS",
-    url: "https://enry.com",
+    url: "https://www.enry.com",
   },
   sameAs: [profile.links.linkedin, profile.links.github],
 };
