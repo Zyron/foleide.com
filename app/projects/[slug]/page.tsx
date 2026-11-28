@@ -25,7 +25,33 @@ export async function generateMetadata({
   };
 }
 
-const SECTION_LABELS: { key: keyof (typeof projects)[number]["sections"]; label: string }[] = [
+const URL_PATTERN = /(https?:\/\/[^\s]+?)(?=[.,;:)]?(?:\s|$))/g;
+
+function Linkified({ text }: { text: string }) {
+  const parts = text.split(URL_PATTERN);
+  return (
+    <>
+      {parts.map((part, i) =>
+        i % 2 === 1 ? (
+          <a
+            key={i}
+            href={part}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2 hover:opacity-80"
+            style={{ color: "var(--accent)" }}
+          >
+            {part.replace(/^https?:\/\//, "")}
+          </a>
+        ) : (
+          <Fragment key={i}>{part}</Fragment>
+        ),
+      )}
+    </>
+  );
+}
+
+const SECTION_LABELS:{ key: keyof (typeof projects)[number]["sections"]; label: string }[] = [
   { key: "problem", label: "1. Problem" },
   { key: "solution", label: "2. Solution" },
   { key: "architecture", label: "3. Architecture" },
@@ -107,7 +133,7 @@ export default async function ProjectDetailPage({
                 {label}
               </h2>
               <p className="text-sm sm:text-base leading-relaxed" style={{ color: "var(--text)" }}>
-                {project.sections[key]}
+                <Linkified text={project.sections[key]} />
               </p>
             </section>
             {key === "architecture" && project.slug === "calone-calendar" && <CalOneArchitectureDiagram />}
