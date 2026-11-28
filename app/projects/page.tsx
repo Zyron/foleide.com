@@ -4,6 +4,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { projects } from "@/lib/foleide-ai";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/projects" },
   title: "Projects & Case Studies",
   description:
     "Standardized 10-section technical case studies covering CalOne Calendar, Galea Intelligence, LLM Agent Infrastructure, Neptus, and Foleide AI.",

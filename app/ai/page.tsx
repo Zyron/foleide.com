@@ -3,6 +3,7 @@ import Link from "next/link";
 import { skills, getProjectBySlug } from "@/lib/foleide-ai";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/ai" },
   title: "AI Competency Framework",
   description:
     "Seven-domain AI Competency Framework mapping Agentic AI, LLM Engineering, Evaluation, Infrastructure, Software Engineering, Responsible AI, and Strategy to concrete shipped evidence.",

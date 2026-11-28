@@ -3,6 +3,7 @@ import { CVViewClient } from "@/components/CVViewClient";
 import { profile, skills, experience, education } from "@/lib/foleide-ai";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/cv" },
   title: "Interactive CV",
   description:
     "Interactive ATS-friendly CV for Lars Rune Føleide with role-specific emphasis views (AI Engineer, AI Solutions Architect, AI Engineering Lead) and print-to-PDF.",

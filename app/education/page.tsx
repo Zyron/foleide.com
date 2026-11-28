@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { education } from "@/lib/foleide-ai";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/education" },
   title: "Education & Research",
   description:
     "7 Master's degrees, 2 Bachelor's degrees, 1,700+ ECTS credits, BI PhD coursework, UC Berkeley Visiting Scholar, and Boston University Gründerskolen.",

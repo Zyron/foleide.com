@@ -41,6 +41,27 @@ export const metadata: Metadata = {
   },
 };
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.fullName,
+  alternateName: profile.name,
+  url: profile.website,
+  jobTitle: "AI Engineer & Software Architect",
+  description: profile.tagline,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Trondheim",
+    addressCountry: "NO",
+  },
+  worksFor: {
+    "@type": "Organization",
+    name: "Enry AS",
+    url: "https://enry.com",
+  },
+  sameAs: [profile.links.linkedin, profile.links.github],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -64,6 +85,10 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
+        />
         <Navbar />
         <main id="main-content" className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           {children}

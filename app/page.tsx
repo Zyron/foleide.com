@@ -1,6 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Sparkles, Terminal, Layers, CheckCircle2 } from "lucide-react";
 import { profile, projects, skills } from "@/lib/foleide-ai";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function HomePage() {
   const featured = projects.filter((p) => p.featured);

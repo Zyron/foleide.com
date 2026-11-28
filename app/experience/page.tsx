@@ -3,6 +3,7 @@ import { ExternalLink } from "lucide-react";
 import { experience } from "@/lib/foleide-ai";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/experience" },
   title: "Experience & Entrepreneurship",
   description:
     "Founding, product leadership, technical project management, international research, and commercial experience.",

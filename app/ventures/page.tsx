@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, Layers, Compass, Building2, CheckCircle2 } from "lucide-react";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/ventures" },
   title: "Ventures & Products",
   description:
     "Products, startups, and innovation initiatives built by Lars Føleide across AI, FinTech, Sports Technology, Civic Tech, and HealthTech.",
