@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink } from "lucide-react";
+import { Fragment } from "react";
 import { projects, getProjectBySlug } from "@/lib/foleide-ai";
+import { CalOneArchitectureDiagram } from "@/components/CalOneArchitectureDiagram";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -96,18 +98,42 @@ export default async function ProjectDetailPage({
 
       <div className="grid gap-4">
         {SECTION_LABELS.map(({ key, label }) => (
-          <section
-            key={key}
-            className="p-5 sm:p-6 rounded-2xl border space-y-2"
-            style={{ borderColor: "var(--border)", backgroundColor: "var(--surface)" }}
-          >
-            <h2 className="text-sm font-bold uppercase tracking-wider" style={{ color: "var(--accent)" }}>
-              {label}
-            </h2>
-            <p className="text-sm sm:text-base leading-relaxed" style={{ color: "var(--text)" }}>
-              {project.sections[key]}
-            </p>
-          </section>
+          <Fragment key={key}>
+            <section
+              className="p-5 sm:p-6 rounded-2xl border space-y-2"
+              style={{ borderColor: "var(--border)", backgroundColor: "var(--surface)" }}
+            >
+              <h2 className="text-sm font-bold uppercase tracking-wider" style={{ color: "var(--accent)" }}>
+                {label}
+              </h2>
+              <p className="text-sm sm:text-base leading-relaxed" style={{ color: "var(--text)" }}>
+                {project.sections[key]}
+              </p>
+            </section>
+            {key === "architecture" && project.slug === "calone-calendar" && <CalOneArchitectureDiagram />}
+            {key === "architecture" &&
+              project.deepDives?.map((dive) => (
+                <section
+                  key={dive.title}
+                  className="p-5 sm:p-6 rounded-2xl border space-y-3"
+                  style={{ borderColor: "var(--accent)", backgroundColor: "var(--surface)" }}
+                >
+                  <h2 className="text-sm font-bold uppercase tracking-wider" style={{ color: "var(--accent)" }}>
+                    Deep dive · {dive.title}
+                  </h2>
+                  {dive.paragraphs.map((text) => (
+                    <p key={text} className="text-sm sm:text-base leading-relaxed" style={{ color: "var(--text)" }}>
+                      {text}
+                    </p>
+                  ))}
+                  <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-base leading-relaxed" style={{ color: "var(--text)" }}>
+                    {dive.bullets.map((text) => (
+                      <li key={text}>{text}</li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+          </Fragment>
         ))}
       </div>
     </div>

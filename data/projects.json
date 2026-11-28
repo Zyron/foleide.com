@@ -2,7 +2,7 @@
   {
     "slug": "calone-calendar",
     "title": "CalOne Calendar",
-    "tagline": "Production student scheduling platform with multimodal AI import, MCP server, and voice/text assistant.",
+    "tagline": "Production student scheduling platform with multimodal AI import, a read/write MCP server, and a voice/text assistant, run by a small team on self-managed Linux infrastructure.",
     "category": "Production Systems, MCP & Entrepreneurship",
     "status": "Production (1,500+ active users)",
     "period": "2022–Present",
@@ -12,20 +12,83 @@
       "Multimodal AI event extraction (text, URLs, images) with human-in-the-loop review",
       "Live MCP server exposing calendar capabilities to AI agents"
     ],
-    "stack": ["Python", "React", "REST APIs", "MCP", "PostgreSQL / Supabase", "DigitalOcean (Linux)", "Google Cloud", "Vercel", "GitHub Actions"],
+    "stack": [
+      "Python",
+      "Flask / uWSGI",
+      "React",
+      "TypeScript",
+      "MCP",
+      "PostgreSQL / Supabase",
+      "DigitalOcean (Linux, nginx, systemd)",
+      "Google Cloud",
+      "Vercel",
+      "GitHub Actions"
+    ],
     "liveUrl": "https://www.calone.com",
     "sections": {
       "problem": "Students juggle fragmented schedules across university timetables, exams, student association events, and personal commitments. Manually copying event details from posters, websites, and messages causes friction and missed activities.",
       "solution": "Built CalOne as a unified plug-and-play calendar platform combining automated semester schedule sync with multimodal AI ingestion, an MCP server for agentic integrations, and a voice/text pilot assistant.",
-      "architecture": "React web and mobile client layer communicating with a Linux-hosted backend on DigitalOcean and managed services on Google Cloud, Vercel, and Supabase. An AI ingestion pipeline parses unstructured text, URLs, and screenshots into schema-validated event proposals, while an MCP server exposes structured read/write calendar tools to external AI agents.",
-      "technicalChallenges": "Handling messy real-world Norwegian and English event posters (ambiguous dates, recurring multi-day orientation schedules), preventing silent hallucinations when creating calendar records, and ensuring calendar generation never regresses on code updates.",
-      "myContribution": "Co-founder, product lead, and hands-on full-stack developer. Owned product strategy, system architecture, technology selection, code reviews, developer follow-up, partnerships with student associations, and end-to-end implementation of the AI import and MCP capabilities.",
-      "technologyStack": "Python, React, REST APIs, Model Context Protocol (MCP), multimodal LLMs, DigitalOcean Linux backend, Google Cloud, Vercel, Supabase, GitHub Actions CI/CD, and automated regression tests.",
-      "evaluation": "Automated GitHub Actions regression suite validating calendar generation after code changes, paired with real-world user review acceptance rates on AI-extracted event proposals.",
-      "results": "Over 1,500 active users in Trondheim, production multimodal AI calendar import in CalOne Mobile, active MCP server for agent interoperability, and a pilot voice/text AI assistant capable of finding free slots and moving appointments.",
-      "lessonsLearned": "Human-in-the-loop UX is a feature, not a compromise: letting users inspect, tweak, and confirm AI-extracted events builds immediate trust and eliminates the cost of occasional extraction ambiguity.",
+      "architecture": "React web and mobile clients talk to a Python (Flask/uWSGI) backend on a self-managed DigitalOcean Linux server behind nginx, with Supabase (PostgreSQL), Google Cloud, and Vercel for data, auth, and hosting. Calendars are generated server-side and served both as JSON and as ICS subscriptions, so students' phone calendars stay in sync. The AI import pipeline turns pasted text, URLs, and screenshots into schema-validated event proposals. A separate MCP service, run as its own systemd unit, exposes the same normalized calendar data to AI agents.",
+      "technicalChallenges": "Messy real-world Norwegian and English event text (ambiguous weekdays, \"neste\", day-first dates, recurring multi-day schedules, winter-time changes); preventing silent hallucinations from ever reaching a student's calendar; letting AI agents write to a calendar without being able to reach anyone else's; and keeping a single small Linux server healthy under real load and constant brute-force traffic.",
+      "myContribution": "Co-founder, product lead, and hands-on full-stack developer. I lead a small team of 2–3 developers and own product strategy, system architecture, technology choices, code review, and integration of teammates' modules into production. I personally built the AI import, the LLM provider orchestration, the MCP server, the monitoring and alerting, and most of the operations tooling, and I run partnerships with student associations.",
+      "technologyStack": "Python (Flask, uWSGI), React and TypeScript, Model Context Protocol (MCP), multiple LLM providers (Groq, Gemini, DeepSeek), PostgreSQL/Supabase with row-level security, nginx and systemd on DigitalOcean Linux, Google Cloud, Vercel, GitHub Actions, pytest and Vitest.",
+      "evaluation": "AI quality is measured, not assumed: a regression corpus of 17 parser cases, each a mistake that once reached a real student's calendar, is used to compare models on dates, times, repeats, and latency before any provider change. A GitHub Actions smoke test regenerates calendars on every pull request and nightly, and the backend has 228 automated test files, including dedicated tests for the MCP read, HTTP, and write paths.",
+      "results": "Over 1,500 active users in Trondheim, production multimodal AI calendar import, a public read-only MCP endpoint and a private write endpoint used from ChatGPT and Claude, a pilot voice/text assistant that finds free slots and moves appointments, and an alerting system that escalates from email to SMS to a phone call.",
+      "lessonsLearned": "Human-in-the-loop UX is a feature, not a compromise: letting users confirm AI-extracted events builds trust and absorbs the cost of occasional ambiguity. The hardest lesson was operational: a background sync job once failed silently for months because its errors were discarded. It now has a watchdog, and every scheduled job must be able to raise an alert. Silence is not the same as health.",
       "liveDemo": "Live platform at https://www.calone.com and interactive AI calendar chat demo at https://mobile.calone.com/demo#chat."
-    }
+    },
+    "deepDives": [
+      {
+        "title": "Team & ways of working",
+        "paragraphs": [
+          "CalOne is built by a small team: me plus 2–3 developers. Teammates' modules, such as parts of the calendar generator, run in production inside the shared backend, and I own the architecture, the review, and the integration.",
+          "The way we work is written down rather than living in one person's head."
+        ],
+        "bullets": [
+          "Repository guidelines define coding style, commit conventions, and what every pull request must contain: rationale, affected endpoints, manual test steps, and deployment notes.",
+          "Changes are planned in short written plans and closed with dated engineering reports. Hundreds were written in 2026 alone, including blameless incident reviews.",
+          "AI coding agents are used deliberately: they work in isolated copies of the code, and a human reviews and merges."
+        ]
+      },
+      {
+        "title": "Security & access control",
+        "paragraphs": [
+          "Every integration point is designed on the assumption that someone will try to misuse it."
+        ],
+        "bullets": [
+          "The public MCP endpoint is read-only by design, with input/output schemas, read-only tool annotations, bounded time ranges, and redaction of tokens from returned data.",
+          "The private write endpoint isolates each calendar: the server, not the AI client, decides which calendar a request may touch, so one user's agent cannot reach another's. Its credentials are stored only as hashes, never in code or logs, and repeated wrong guesses lock the endpoint.",
+          "Destructive tools such as delete are flagged so AI clients ask the user before acting.",
+          "Row-level security policies in Supabase, JWT verification in edge functions, and API keys kept out of source control.",
+          "Server hardening with automatic, escalating bans after a large brute-force campaign against the host."
+        ]
+      },
+      {
+        "title": "AI governance & evaluation",
+        "paragraphs": [
+          "The AI never writes directly to a student's calendar. Language models propose; deterministic code and the user decide."
+        ],
+        "bullets": [
+          "Multiple providers (Groq, Gemini, DeepSeek), with cross-validation and a repair pass when an answer is structurally flawed.",
+          "Deterministic post-processing converts Europe/Oslo local time to UTC, repairs missing end times, and scores every payload for flaws before anything is shown to the user.",
+          "Users review and edit every proposed event before it is saved.",
+          "Model changes are benchmarked against the real-failure corpus, including NTNU's own hosted models, on accuracy, median latency, and 90th-percentile latency.",
+          "An experimental AI triage system diagnoses bursts of server errors inside an isolated sandbox. A trusted runner, not the AI, verifies and deploys, and it is rolled out in stages: diagnosis only first, then a controlled canary."
+        ]
+      },
+      {
+        "title": "Operations & observability",
+        "paragraphs": [
+          "CalOne runs on infrastructure I manage myself, so reliability is a daily responsibility, not someone else's."
+        ],
+        "bullets": [
+          "Flask/uWSGI behind nginx, with services, memory limits, and priorities defined as systemd units.",
+          "A synthetic health check exercises the MCP server on a timer, and watchdogs track disk space, calendar sync, and host health.",
+          "Alerts escalate from email to SMS to a phone call, and close automatically once the underlying problem is verified as fixed, not merely because the alerts went quiet.",
+          "Incidents get written reviews with root cause, impact, and corrective actions, and those actions become new watchdogs and tests."
+        ]
+      }
+    ]
   },
   {
     "slug": "netdashboard",
@@ -40,7 +103,14 @@
       "Historical simulation extending back to February 2000 with full risk metrics (Sharpe, Sortino, Calmar)",
       "Reproducible versioned model runs with commit IDs separating historical backtests from live forward tracking"
     ],
-    "stack": ["Python", "Quantitative Finance", "Multifactor Models", "Time-Series Backtesting", "Statistical Testing", "Interactive Dashboards"],
+    "stack": [
+      "Python",
+      "Quantitative Finance",
+      "Multifactor Models",
+      "Time-Series Backtesting",
+      "Statistical Testing",
+      "Interactive Dashboards"
+    ],
     "liveUrl": "https://www.netdashboard.com",
     "sections": {
       "problem": "Quantitative investment research often suffers from unversioned scripts, hidden look-ahead bias, inconsistent benchmark comparisons, and opaque performance attribution across factor models.",
@@ -68,7 +138,14 @@
       "Dynamic handling of substitutes, late arrivals, and no-shows with automatic backups and recovery",
       "Real-time multi-device sync, interactive TV scoreboards, and QR-based mobile score reporting"
     ],
-    "stack": ["TypeScript", "React", "Combinatorial Optimization", "Elo Rating", "Real-Time Sync", "QR & TV UI"],
+    "stack": [
+      "TypeScript",
+      "React",
+      "Combinatorial Optimization",
+      "Elo Rating",
+      "Real-Time Sync",
+      "QR & TV UI"
+    ],
     "liveUrl": "https://americano.ntnuipadel.no",
     "sections": {
       "problem": "Running weekly padel tournaments for clubs involves constant friction: uneven matchups, late arrivals, mid-tournament player dropouts, manual score collection, and paid apps that require accounts for every participant.",
@@ -96,7 +173,13 @@
       "Documented data sources and neutral, source-grounded editorial methodology",
       "International election calendars, municipal comparisons, and clean information architecture"
     ],
-    "stack": ["TypeScript", "Data Engineering", "Public Datasets", "Information Architecture", "Internationalization"],
+    "stack": [
+      "TypeScript",
+      "Data Engineering",
+      "Public Datasets",
+      "Information Architecture",
+      "Internationalization"
+    ],
     "liveUrl": "https://www.valg.info",
     "sections": {
       "problem": "Official election results, municipal historical comparisons, and verified policy sources are fragmented across government portals, making neutral, fact-checked civic comparisons difficult for citizens and researchers.",
@@ -124,7 +207,14 @@
       "Strict temporal cutoffs to prevent look-ahead and hindsight bias",
       "Systematic LLM evaluation balancing signal quality, latency, and token cost"
     ],
-    "stack": ["Python", "Multi-Agent Orchestration", "LLM Evaluation", "Structured Outputs", "Quantitative Finance", "Time-Series Backtesting"],
+    "stack": [
+      "Python",
+      "Multi-Agent Orchestration",
+      "LLM Evaluation",
+      "Structured Outputs",
+      "Quantitative Finance",
+      "Time-Series Backtesting"
+    ],
     "sections": {
       "problem": "Financial and market research involves high-noise, rapidly changing information where naive LLM summaries suffer from hallucinated citations, unverified claims, and severe hindsight bias during backtesting.",
       "solution": "Designed agentic research pipelines that separate deterministic data ingestion and quantitative factor modeling from LLM-based synthesis, enforcing strict point-in-time data boundaries and source grounding.",
@@ -151,7 +241,15 @@
       "Request queuing and rate-limit coordination for concurrent multi-agent runs",
       "Model routing between frontier, fast, and local LLMs for cost/latency optimization"
     ],
-    "stack": ["Python", "TypeScript", "Multi-Provider LLM Routing", "Local LLMs", "Async Queues", "Rate Limiting", "Linux / Cloud"],
+    "stack": [
+      "Python",
+      "TypeScript",
+      "Multi-Provider LLM Routing",
+      "Local LLMs",
+      "Async Queues",
+      "Rate Limiting",
+      "Linux / Cloud"
+    ],
     "sections": {
       "problem": "Running parallel AI agents against real-world APIs quickly hits strict rate limits, unpredictable latency spikes, silent retries, and runaway token bills if left uncoordinated.",
       "solution": "Built an operational layer for multi-agent execution featuring centralized request queuing, provider-agnostic model routing, concurrency caps, and token/cost telemetry.",
@@ -178,7 +276,14 @@
       "Structured domain graph modeling for explainable reasoning",
       "MCP tool exposure so agents query verified facts instead of guessing"
     ],
-    "stack": ["TypeScript", "Python", "Knowledge Graphs", "Deterministic Engines", "MCP", "LLM Integration"],
+    "stack": [
+      "TypeScript",
+      "Python",
+      "Knowledge Graphs",
+      "Deterministic Engines",
+      "MCP",
+      "LLM Integration"
+    ],
     "sections": {
       "problem": "Purely generative AI systems struggle with strict domain rules, repeatable calculations, and auditable provenance when modeling complex impact or domain relationships.",
       "solution": "Combined a deterministic calculation and graph-query layer with an MCP-connected LLM interface so natural-language queries translate into verifiable, reproducible computations.",
@@ -205,7 +310,14 @@
       "Built-in Job Fit Analyzer matching pasted job descriptions with transparent gap analysis",
       "Public read-only MCP JSON-RPC endpoint at /api/mcp"
     ],
-    "stack": ["Next.js", "TypeScript", "Tailwind CSS", "Evidence Retrieval", "MCP JSON-RPC", "Vercel"],
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Evidence Retrieval",
+      "MCP JSON-RPC",
+      "Vercel"
+    ],
     "liveUrl": "/chat",
     "sections": {
       "problem": "Static PDF resumes force hiring managers to hunt for proof of hands-on AI capability and rarely reveal how a candidate's experience maps to a specific role's requirements — including honest gaps.",
