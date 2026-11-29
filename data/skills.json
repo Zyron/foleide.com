@@ -27,7 +27,7 @@
       "Multimodal ingestion (text, links, images)"
     ],
     "evidenceProjects": ["calone-calendar", "neptus", "foleide-ai"],
-    "evidenceNote": "Shipped multimodal calendar import and a live MCP server in CalOne (1,500+ active users) plus read-only MCP endpoint on foleide.com."
+    "evidenceNote": "Shipped multimodal calendar import and a live MCP server in CalOne (1,700+ NTNU users) plus read-only MCP endpoint on foleide.com."
   },
   {
     "id": "ai-evaluation",
@@ -102,6 +102,6 @@
       "Stakeholder & executive communication"
     ],
     "evidenceProjects": ["calone-calendar", "galea-intelligence", "foleide-ai"],
-    "evidenceNote": "Co-founder/product lead of CalOne (1,500+ users), chairman/project lead for OsloMet dev team (Galea AS), former CEO of netSite DA."
+    "evidenceNote": "Co-founder/product lead of CalOne (1,700+ NTNU users), chairman/project lead for OsloMet dev team (Galea AS), former CEO of netSite DA."
   }
 ]

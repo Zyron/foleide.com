@@ -198,7 +198,7 @@ const DEMOS: Record<
     outputTitle: "Proposed Event (Awaiting User Approval)",
     outputBody: "Tuesday 13:15–14:00 CET · All 3 participants free · Zero conflicts detected. User can edit title/time or confirm with 1 click.",
     metrics: [
-      { label: "Active Users", value: "1,500+" },
+      { label: "NTNU Users", value: "1,700+" },
       { label: "Write Safety", value: "Human-in-the-loop" },
       { label: "Protocol", value: "Live MCP Server" },
     ],
@@ -374,8 +374,8 @@ export function DraftConsultancyClient() {
               <div className="text-xs" style={{ color: "var(--text-muted)" }}>ECTS credits</div>
             </div>
             <div>
-              <div className="text-2xl font-bold" style={{ color: "var(--accent)" }}>1,500+</div>
-              <div className="text-xs" style={{ color: "var(--text-muted)" }}>CalOne users</div>
+              <div className="text-2xl font-bold" style={{ color: "var(--accent)" }}>1,700+</div>
+              <div className="text-xs" style={{ color: "var(--text-muted)" }}>CalOne NTNU users</div>
             </div>
           </div>
         </div>

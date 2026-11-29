@@ -5,7 +5,7 @@
     "source": "CalOne Case Study (/projects/calone-calendar)",
     "url": "/projects/calone-calendar",
     "tags": ["calone", "production", "ai", "llm", "multimodal", "mcp", "react", "python", "users", "leadership", "product", "architecture", "digitalocean", "gcp", "google cloud", "vercel", "supabase", "github actions", "ci/cd", "testing", "human-in-the-loop"],
-    "content": "Since 2022, Lars has co-founded and led CalOne Calendar (calone.com), a digital scheduling platform with 1,500+ active users in Trondheim. He shipped multimodal AI calendar import (text, links, images) with human-in-the-loop user verification, built a live MCP server exposing calendar functionality to AI agents, and launched a pilot voice/text AI assistant. He manages product strategy, architecture, code reviews, developer follow-up, Linux backend on DigitalOcean, Google Cloud, Vercel, Supabase, and GitHub Actions CI/CD."
+    "content": "Since 2022, Lars has co-founded and led CalOne Calendar (calone.com), a digital scheduling platform where 1,700+ NTNU users have saved semester calendars in 2026. He shipped multimodal AI calendar import (text, links, images) with human-in-the-loop user verification, built a live MCP server exposing calendar functionality to AI agents, and launched a pilot voice/text AI assistant. He manages product strategy, architecture, code reviews, developer follow-up, Linux backend on DigitalOcean, Google Cloud, Vercel, Supabase, and GitHub Actions CI/CD."
   },
   {
     "id": "ev-galea-research",
@@ -37,7 +37,7 @@
     "source": "Experience Timeline (/experience)",
     "url": "/experience",
     "tags": ["leadership", "team", "lead", "management", "galea", "oslomet", "netsite", "kystverket", "enry", "mexicano", "padel", "gamedev", "startup", "founder", "entrepreneur", "ceo", "chairman"],
-    "content": "Lars's leadership experience spans co-founding and leading product/engineering at CalOne (1,500+ users), serving as Chairman and project lead for four OsloMet IT students building a web-based financial game (Galea AS), founding and managing IT consultancy netSite DA (delivering a CMS migration for Kystverket with >100k NOK revenue in 6 months), building Mexicano for NTNUI Padel (100+ users), leading GameDev NTNU (2024–), and serving as deputy member of the NTNU Board of Directors (2018–2019)."
+    "content": "Lars's leadership experience spans co-founding and leading product/engineering at CalOne (1,700+ NTNU users), serving as Chairman and project lead for four OsloMet IT students building a web-based financial game (Galea AS), founding and managing IT consultancy netSite DA (delivering a CMS migration for Kystverket with >100k NOK revenue in 6 months), building Mexicano for NTNUI Padel (a community of 100+ members), leading GameDev NTNU (2024–), and serving as deputy member of the NTNU Board of Directors (2018–2019)."
   },
   {
     "id": "ev-commercial-international",

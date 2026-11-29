@@ -147,7 +147,7 @@ const JOB_FIT_RULES: RequirementRule[] = [
     label: "Production AI / LLM & Multimodal Systems",
     patterns: ["llm", "language model", "språkmodell", "generative ai", "genai", "ai-løsning", "ki-løsning", "multimodal", "ai engineer", "kunstig intelligens"],
     type: "strength",
-    evidenceText: "Shipped production multimodal AI calendar import (human-in-the-loop) and voice/text pilot assistant in CalOne (1,500+ users).",
+    evidenceText: "Shipped production multimodal AI calendar import (human-in-the-loop) and voice/text pilot assistant in CalOne (1,700+ NTNU users).",
     url: "/projects/calone-calendar",
     weight: 18,
   },
@@ -179,7 +179,7 @@ const JOB_FIT_RULES: RequirementRule[] = [
     label: "Technical Leadership, Product & Entrepreneurship",
     patterns: ["tech lead", "lead", "leder", "ledelse", "product", "produkt", "startup", "entreprenør", "founder", "gründer", "kommersialis", "strategy", "strategi", "architecture", "arkitektur"],
     type: "strength",
-    evidenceText: "Co-founder & product lead of CalOne (1,500+ users), Chairman/project lead for OsloMet dev team (Galea AS), and former Managing Director of netSite DA.",
+    evidenceText: "Co-founder & product lead of CalOne (1,700+ NTNU users), Chairman/project lead for OsloMet dev team (Galea AS), and former Managing Director of netSite DA.",
     url: "/experience",
     weight: 15,
   },
@@ -272,7 +272,7 @@ export function analyzeJobFit(jobDescription: string): JobFitResult {
 
   const recommendedAngle =
     gaps.length > 0
-      ? `Lead with shipped production AI (CalOne 1,500+ users, MCP, multi-agent evaluation) and proactively address ${gaps.map((g) => g.area).join(", ")} by showing how transferable cloud/engineering fundamentals bridge the gap quickly.`
+      ? `Lead with shipped production AI (CalOne 1,700+ NTNU users, MCP, multi-agent evaluation) and proactively address ${gaps.map((g) => g.area).join(", ")} by showing how transferable cloud/engineering fundamentals bridge the gap quickly.`
       : "Lead with end-to-end ownership: shipped production AI, MCP/agentic architecture, and turning technical capabilities into measurable business value.";
 
   return { overallScore, summary, strengths, gaps, recommendedAngle };
