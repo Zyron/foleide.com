@@ -7,7 +7,7 @@
     "location": "Trondheim, Norway",
     "url": "https://www.calone.com",
     "category": "founding",
-    "summary": "Built and operate a student scheduling platform used by 1,500+ NTNU users, leading product strategy, architecture, AI features, and developer collaboration.",
+    "summary": "Built and operate a student scheduling platform where 1,500+ unique NTNU users created semester calendars in 2026, leading product strategy, architecture, AI features, and developer collaboration.",
     "achievements": [
       "Owned product direction, system architecture, technology choices, code reviews, and developer coordination.",
       "Designed and shipped multimodal AI calendar import (free text, URLs, images) with human-in-the-loop verification.",
@@ -19,7 +19,7 @@
     "id": "galea",
     "role": "Chairman & Project Lead (Galea Games)",
     "organization": "Galea AS",
-    "period": "Early-stage Venture",
+    "period": "2012–Present",
     "location": "Norway",
     "category": "leadership",
     "summary": "Client lead and project manager for an external team of four OsloMet IT students building a web-based financial simulation game.",
@@ -31,15 +31,16 @@
   {
     "id": "enry",
     "role": "Chairman & Product Developer",
-    "organization": "Enry / Mexicano (NTNUI Padel)",
-    "period": "Active",
+    "organization": "Enry AS",
+    "period": "2018–Present",
     "location": "Trondheim, Norway",
     "url": "https://mexicano.ntnuipadel.no",
     "category": "founding",
-    "summary": "Built and operate Mexicano for NTNUI Padel, a mobile tournament platform automating match rounds, live scoring, and leaderboards.",
+    "summary": "Built and operate Mexicano for NTNUI Padel, a mobile tournament platform automating match rounds, live scoring, and leaderboards, and operated the NTNUI Tennis website for the club (2020–2026).",
     "achievements": [
       "Eliminated manual tournament administration for NTNUI Padel, a community of 100+ members.",
-      "Combined board leadership (Padel lead 2021–2025) with pragmatic digital product delivery."
+      "Operated and further developed ntnuitennis.no under yearly service agreements with NTNUI Tennis (2020–2026).",
+      "Combined board leadership at NTNUI Tennis (IT lead 2019–2021, shared IT responsibility to 2025, Padel lead 2021–2025) with pragmatic digital product delivery."
     ]
   },
   {
@@ -73,7 +74,7 @@
     "id": "netsite",
     "role": "Co-Founder & Managing Director",
     "organization": "netSite DA",
-    "period": "2004–",
+    "period": "2004",
     "location": "Ålesund, Norway",
     "category": "founding",
     "summary": "Founded an IT consulting company with five fellow computer science students, combining client delivery with finance, sales, and operations.",
