@@ -22,8 +22,8 @@ export function Footer() {
           <Link href="/projects" className="hover:underline">Projects</Link>
           <Link href="/cv" className="hover:underline">CV</Link>
           <Link href="/chat" className="hover:underline">Foleide AI</Link>
-          <a href="/api/mcp" className="font-mono text-xs px-2 py-0.5 rounded border hover:underline" style={{ borderColor: "var(--border)" }}>
-            MCP /api/mcp
+          <a href="/mcp" className="font-mono text-xs px-2 py-0.5 rounded border hover:underline" style={{ borderColor: "var(--border)" }}>
+            Connect via MCP
           </a>
         </div>
       </div>

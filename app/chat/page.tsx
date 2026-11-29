@@ -37,8 +37,9 @@ export default function ChatPage() {
           External AI agents can discover and invoke public read-only tools (<code className="font-mono text-xs">get_profile</code>,{" "}
           <code className="font-mono text-xs">list_projects</code>, <code className="font-mono text-xs">get_project</code>,{" "}
           <code className="font-mono text-xs">search_evidence</code>, <code className="font-mono text-xs">analyze_job_fit</code>) via JSON-RPC 2.0 at{" "}
-          <a href="/api/mcp" className="font-mono underline" style={{ color: "var(--accent)" }}>
-            /api/mcp
+          <code className="font-mono text-xs">/api/mcp</code>.{" "}
+          <a href="/mcp" className="underline" style={{ color: "var(--accent)" }}>
+            Setup guide for ChatGPT, Claude, Cursor and VS Code
           </a>.
         </p>
       </section>

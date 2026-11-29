@@ -248,13 +248,14 @@ export default function HomePage() {
               <Sparkles className="w-4 h-4" aria-hidden="true" />
               <span>Launch Foleide AI</span>
             </Link>
-            <a
-              href="/api/mcp"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-mono border"
+            <Link
+              href="/mcp"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold border"
               style={{ borderColor: "var(--border)", color: "var(--text)" }}
             >
-              <span>GET /api/mcp</span>
-            </a>
+              <Terminal className="w-4 h-4" aria-hidden="true" />
+              <span>Connect your AI (MCP)</span>
+            </Link>
           </div>
         </div>
       </section>
