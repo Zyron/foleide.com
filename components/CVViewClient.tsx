@@ -28,7 +28,7 @@ const VARIANT_META: Record<
     label: "AI Engineering Lead",
     headline: "Tech Lead / Lead AI Engineer | Product, Architecture & Commercial Impact",
     summary:
-      "Technology entrepreneur and technical lead with 30 years of coding experience and 7 Master's degrees spanning Informatics, Industrial Chemistry, Financial Economics, and Entrepreneurship. Leads CalOne (1,700+ NTNU users) from strategy and architecture through production AI delivery.",
+      "Technology entrepreneur and technical lead with 30 years of coding experience and 7 Master's degrees spanning Informatics, Industrial Chemistry, Financial Economics, and Entrepreneurship. Leads CalOne (1,500+ NTNU users) from strategy and architecture through production AI delivery.",
     focusSkills: ["ai-strategy-leadership", "llm-engineering", "agentic-ai", "responsible-ai", "software-engineering"],
   },
 };

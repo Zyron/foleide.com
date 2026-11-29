@@ -26,7 +26,7 @@ const VENTURES: VentureItem[] = [
   {
     name: "CalOne Calendar",
     domain: "Productivity & Applied AI",
-    status: "Production (1,700+ NTNU users)",
+    status: "Production (1,500+ NTNU users)",
     cadence: "Live product · Automated semester sync",
     summary:
       "Student scheduling platform combining automated university timetables, multimodal AI event import, and a live MCP server.",
