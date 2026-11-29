@@ -27,9 +27,12 @@ export default function HomePage() {
         </div>
 
         <div className="space-y-3 max-w-4xl">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08]" style={{ color: "var(--text)" }}>
-            {profile.brandTitle}
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight" style={{ color: "var(--text)" }}>
+            {profile.name}
           </h1>
+          <p className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08]" style={{ color: "var(--text)" }}>
+            {profile.brandTitle}
+          </p>
           <p className="text-lg sm:text-xl font-semibold" style={{ color: "var(--accent)" }}>
             {profile.roles}
           </p>

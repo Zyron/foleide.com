@@ -5,10 +5,8 @@ import { Moon, Sun } from "lucide-react";
 
 type Scheme = "light" | "dark";
 
-function getSystemScheme(): Scheme {
-  if (typeof window === "undefined") return "light";
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-}
+// Dark is the site default; a light choice is remembered in localStorage.
+const DEFAULT_SCHEME: Scheme = "dark";
 
 function getStoredScheme(): Scheme | null {
   try {
@@ -22,44 +20,35 @@ function getStoredScheme(): Scheme | null {
 function applyMeta(value: Scheme | null) {
   const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
   if (meta) {
-    meta.content = value ?? "light dark";
+    meta.content = value ?? DEFAULT_SCHEME;
   }
 }
 
 export function ThemeToggle() {
-  const [rendered, setRendered] = useState<Scheme>("light");
+  const [rendered, setRendered] = useState<Scheme>(DEFAULT_SCHEME);
 
   useEffect(() => {
     const sync = () => {
       const stored = getStoredScheme();
       applyMeta(stored);
-      setRendered(stored ?? getSystemScheme());
+      setRendered(stored ?? DEFAULT_SCHEME);
     };
     sync();
 
     const onStorage = (e: StorageEvent) => {
       if (e.key === "color-scheme") sync();
     };
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const onSystemChange = () => {
-      // Never remove a stored override on system change — only update UI if following system
-      const stored = getStoredScheme();
-      if (!stored) setRendered(getSystemScheme());
-    };
 
     window.addEventListener("storage", onStorage);
-    mq.addEventListener("change", onSystemChange);
     return () => {
       window.removeEventListener("storage", onStorage);
-      mq.removeEventListener("change", onSystemChange);
     };
   }, []);
 
   const toggle = () => {
-    const system = getSystemScheme();
     const target: Scheme = rendered === "dark" ? "light" : "dark";
     try {
-      if (target === system) {
+      if (target === DEFAULT_SCHEME) {
         localStorage.removeItem("color-scheme");
         applyMeta(null);
       } else {
@@ -67,7 +56,7 @@ export function ThemeToggle() {
         applyMeta(target);
       }
     } catch {
-      applyMeta(target === system ? null : target);
+      applyMeta(target === DEFAULT_SCHEME ? null : target);
     }
     setRendered(target);
   };

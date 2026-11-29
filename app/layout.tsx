@@ -70,10 +70,10 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <meta name="color-scheme" content="light dark" />
+        <meta name="color-scheme" content="dark" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark"){document.querySelector('meta[name="color-scheme"]').content=s;}}catch(e){}`,
+            __html: `try{var s=localStorage.getItem("color-scheme");if(s==="light"){document.querySelector('meta[name="color-scheme"]').content="light";}}catch(e){}`,
           }}
         />
       </head>

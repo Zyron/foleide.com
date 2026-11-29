@@ -8,7 +8,7 @@
     "period": "2022–Present",
     "featured": true,
     "highlights": [
-      "1,500+ NTNU users with saved semester calendars in 2026",
+      "1,500+ unique NTNU users created semester calendars in 2026",
       "Multimodal AI event extraction (text, URLs, images) with human-in-the-loop review",
       "Live MCP server exposing calendar capabilities to AI agents"
     ],
@@ -33,7 +33,7 @@
       "myContribution": "Co-founder, product lead, and hands-on full-stack developer. I lead a small team of 2–3 developers and own product strategy, system architecture, technology choices, code review, and integration of teammates' modules into production. I personally built the AI import, the LLM provider orchestration, the MCP server, the monitoring and alerting, and most of the operations tooling, and I run partnerships with student associations.",
       "technologyStack": "Python (Flask, uWSGI), React and TypeScript, Model Context Protocol (MCP), multiple LLM providers (Groq, Gemini, DeepSeek), PostgreSQL/Supabase with row-level security, nginx and systemd on DigitalOcean Linux, Google Cloud, Vercel, GitHub Actions, pytest and Vitest.",
       "evaluation": "AI quality is measured, not assumed: a regression corpus of 17 parser cases, each a mistake that once reached a real student's calendar, is used to compare models on dates, times, repeats, and latency before any provider change. A GitHub Actions smoke test regenerates calendars on every pull request and nightly, and the backend has 228 automated test files, including dedicated tests for the MCP read, HTTP, and write paths.",
-      "results": "1,500+ NTNU users with saved semester calendars in 2026, production multimodal AI calendar import, a public read-only MCP endpoint and a private write endpoint used from ChatGPT and Claude, a pilot voice/text assistant that finds free slots and moves appointments, and an alerting system that escalates from email to SMS to a phone call.",
+      "results": "1,500+ unique NTNU users created semester calendars in 2026, production multimodal AI calendar import, a public read-only MCP endpoint and a private write endpoint used from ChatGPT and Claude, a pilot voice/text assistant that finds free slots and moves appointments, and an alerting system that escalates from email to SMS to a phone call.",
       "lessonsLearned": "Human-in-the-loop UX is a feature, not a compromise: letting users confirm AI-extracted events builds trust and absorbs the cost of occasional ambiguity. The hardest lesson was operational: a background sync job once failed silently for months because its errors were discarded. It now has a watchdog, and every scheduled job must be able to raise an alert. Silence is not the same as health.",
       "liveDemo": "Live platform at https://www.calone.com and interactive AI calendar chat demo at https://mobile.calone.com/demo#chat."
     },

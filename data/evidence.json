@@ -5,7 +5,7 @@
     "source": "CalOne Case Study (/projects/calone-calendar)",
     "url": "/projects/calone-calendar",
     "tags": ["calone", "production", "ai", "llm", "multimodal", "mcp", "react", "python", "users", "leadership", "product", "architecture", "digitalocean", "gcp", "google cloud", "vercel", "supabase", "github actions", "ci/cd", "testing", "human-in-the-loop"],
-    "content": "Since 2022, Lars has co-founded and led CalOne Calendar (calone.com), a digital scheduling platform where 1,500+ NTNU users have saved semester calendars in 2026. He shipped multimodal AI calendar import (text, links, images) with human-in-the-loop user verification, built a live MCP server exposing calendar functionality to AI agents, and launched a pilot voice/text AI assistant. He manages product strategy, architecture, code reviews, developer follow-up, Linux backend on DigitalOcean, Google Cloud, Vercel, Supabase, and GitHub Actions CI/CD."
+    "content": "Since 2022, Lars has co-founded and led CalOne Calendar (calone.com), a digital scheduling platform where 1,500+ unique NTNU users created semester calendars in 2026. He shipped multimodal AI calendar import (text, links, images) with human-in-the-loop user verification, built a live MCP server exposing calendar functionality to AI agents, and launched a pilot voice/text AI assistant. He manages product strategy, architecture, code reviews, developer follow-up, Linux backend on DigitalOcean, Google Cloud, Vercel, Supabase, and GitHub Actions CI/CD."
   },
   {
     "id": "ev-galea-research",
