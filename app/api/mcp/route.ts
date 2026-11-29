@@ -8,16 +8,20 @@ import {
   analyzeJobFit,
 } from "@/lib/foleide-ai";
 
+const READ_ONLY = { readOnlyHint: true, destructiveHint: false, openWorldHint: false };
+
 const MCP_TOOLS = [
   {
     name: "get_profile",
     description: "Get Lars Føleide's public executive profile, headline metrics, and availability.",
     inputSchema: { type: "object", properties: {} },
+    annotations: READ_ONLY,
   },
   {
     name: "list_projects",
     description: "List all documented AI and software engineering case studies.",
     inputSchema: { type: "object", properties: {} },
+    annotations: READ_ONLY,
   },
   {
     name: "get_project",
@@ -27,6 +31,7 @@ const MCP_TOOLS = [
       properties: { slug: { type: "string" } },
       required: ["slug"],
     },
+    annotations: READ_ONLY,
   },
   {
     name: "search_evidence",
@@ -36,6 +41,7 @@ const MCP_TOOLS = [
       properties: { query: { type: "string" } },
       required: ["query"],
     },
+    annotations: READ_ONLY,
   },
   {
     name: "analyze_job_fit",
@@ -45,49 +51,94 @@ const MCP_TOOLS = [
       properties: { jobDescription: { type: "string" } },
       required: ["jobDescription"],
     },
+    annotations: READ_ONLY,
   },
 ];
 
-export async function GET() {
-  return NextResponse.json({
-    server: "foleide-ai-mcp",
-    version: "1.0.0",
-    mode: "read-only",
-    protocol: "JSON-RPC 2.0 (MCP-compatible)",
-    description: "Public read-only Model Context Protocol endpoint for foleide.com.",
-    tools: MCP_TOOLS,
-  });
+const SUPPORTED_PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
+const CORS_HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Session-Id, Mcp-Protocol-Version, Authorization",
+  "Access-Control-Expose-Headers": "Mcp-Session-Id",
+};
+
+export async function OPTIONS() {
+  return new NextResponse(null, { status: 204, headers: CORS_HEADERS });
+}
+
+export async function GET(req: NextRequest) {
+  // Streamable HTTP: this server offers no server-initiated SSE stream.
+  if ((req.headers.get("accept") ?? "").includes("text/event-stream")) {
+    return new NextResponse(null, { status: 405, headers: { ...CORS_HEADERS, Allow: "POST, OPTIONS" } });
+  }
+  return NextResponse.json(
+    {
+      server: "foleide-ai-mcp",
+      version: "1.0.0",
+      mode: "read-only",
+      protocol: "MCP over Streamable HTTP (JSON-RPC 2.0)",
+      description: "Public read-only Model Context Protocol endpoint for foleide.com.",
+      tools: MCP_TOOLS,
+    },
+    { headers: CORS_HEADERS }
+  );
+}
+
+export async function DELETE() {
+  return new NextResponse(null, { status: 405, headers: { ...CORS_HEADERS, Allow: "POST, OPTIONS" } });
 }
 
 export async function POST(req: NextRequest) {
+  let rpc: { id?: unknown; method?: string; params?: Record<string, unknown> };
   try {
-    const rpc = await req.json();
-    const id = rpc?.id ?? null;
-    const method = rpc?.method;
+    rpc = await req.json();
+  } catch {
+    return NextResponse.json(
+      { jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } },
+      { status: 400, headers: CORS_HEADERS }
+    );
+  }
+  // Notifications and responses carry no id and get 202 Accepted with no body.
+  if (rpc?.id === undefined || rpc?.id === null) {
+    return new NextResponse(null, { status: 202, headers: CORS_HEADERS });
+  }
+  const res = handle(rpc);
+  return NextResponse.json(res.body, { status: res.status, headers: CORS_HEADERS });
+}
+
+function handle(rpc: { id?: unknown; method?: string; params?: Record<string, unknown> }) {
+  const reply = (body: object, status = 200) => ({ body, status });
+  {
+    const id = rpc.id;
+    const method = rpc.method;
 
     if (method === "initialize") {
-      return NextResponse.json({
+      const requested = String(rpc.params?.protocolVersion ?? "");
+      return reply({
         jsonrpc: "2.0",
         id,
         result: {
-          protocolVersion: "2024-11-05",
-          serverInfo: { name: "foleide-ai-mcp", version: "1.0.0" },
-          capabilities: { tools: {} },
+          protocolVersion: SUPPORTED_PROTOCOL_VERSIONS.includes(requested) ? requested : SUPPORTED_PROTOCOL_VERSIONS[0],
+          serverInfo: { name: "foleide-ai-mcp", title: "Lars Føleide – foleide.com", version: "1.1.0" },
+          capabilities: { tools: { listChanged: false } },
+          instructions:
+            "Read-only access to Lars Føleide's public profile, case studies and evidence base. All data is public.",
         },
       });
     }
 
+    if (method === "ping") {
+      return reply({ jsonrpc: "2.0", id, result: {} });
+    }
+
     if (method === "tools/list") {
-      return NextResponse.json({
-        jsonrpc: "2.0",
-        id,
-        result: { tools: MCP_TOOLS },
-      });
+      return reply({ jsonrpc: "2.0", id, result: { tools: MCP_TOOLS } });
     }
 
     if (method === "tools/call") {
-      const name = rpc?.params?.name;
-      const args = rpc?.params?.arguments ?? {};
+      const name = rpc.params?.name;
+      const args = (rpc.params?.arguments ?? {}) as Record<string, unknown>;
       let payload: unknown;
 
       switch (name) {
@@ -114,29 +165,19 @@ export async function POST(req: NextRequest) {
           payload = analyzeJobFit(String(args.jobDescription ?? ""));
           break;
         default:
-          return NextResponse.json(
-            { jsonrpc: "2.0", id, error: { code: -32601, message: `Unknown tool: ${name}` } },
-            { status: 400 }
-          );
+          return reply({ jsonrpc: "2.0", id, error: { code: -32602, message: `Unknown tool: ${String(name)}` } });
       }
 
-      return NextResponse.json({
+      return reply({
         jsonrpc: "2.0",
         id,
         result: {
           content: [{ type: "text", text: JSON.stringify(payload, null, 2) }],
+          isError: false,
         },
       });
     }
 
-    return NextResponse.json(
-      { jsonrpc: "2.0", id, error: { code: -32601, message: `Method not found: ${method}` } },
-      { status: 400 }
-    );
-  } catch {
-    return NextResponse.json(
-      { jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } },
-      { status: 400 }
-    );
+    return reply({ jsonrpc: "2.0", id, error: { code: -32601, message: `Method not found: ${String(method)}` } });
   }
 }
