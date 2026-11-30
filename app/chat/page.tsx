@@ -22,6 +22,10 @@ export default function ChatPage() {
           Evidence-grounded professional knowledge assistant and Job Fit Analyzer. Indexes only curated public
           records — refuses out-of-scope or private queries rather than fabricating credentials.
         </p>
+        <p className="text-xs" style={{ color: "var(--text-muted)" }}>
+          Questions and pasted job descriptions are logged, with country and browser type but no IP address, so
+          Lars can see how the assistant is used. Please don&apos;t include personal or confidential information.
+        </p>
       </header>
 
       <FoleideAIClient />

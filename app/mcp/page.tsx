@@ -161,7 +161,9 @@ export default function McpPage() {
           ))}
         </ul>
         <p className="text-xs" style={muted}>
-          All tools are marked read-only. The server does not save what you send and cannot act on your behalf.
+          All tools are marked read-only and cannot act on your behalf. Tool calls and their arguments are logged,
+          with country and client type but no IP address, so Lars can see how the server is used. Don&apos;t send
+          personal or confidential information.
         </p>
       </section>
 

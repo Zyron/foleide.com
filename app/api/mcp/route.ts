@@ -7,6 +7,7 @@ import {
   searchEvidence,
   analyzeJobFit,
 } from "@/lib/foleide-ai";
+import { logAiUsage } from "@/lib/ai-log";
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, openWorldHint: false };
 
@@ -104,6 +105,14 @@ export async function POST(req: NextRequest) {
     return new NextResponse(null, { status: 202, headers: CORS_HEADERS });
   }
   const res = handle(rpc);
+  if (rpc.method === "tools/call") {
+    logAiUsage(req, {
+      source: "mcp",
+      tool: String(rpc.params?.name ?? ""),
+      input: JSON.stringify(rpc.params?.arguments ?? {}),
+      outputSummary: "error" in res.body ? "error" : "ok",
+    });
+  }
   return NextResponse.json(res.body, { status: res.status, headers: CORS_HEADERS });
 }
 
