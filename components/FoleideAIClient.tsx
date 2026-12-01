@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Send, Sparkles, FileSearch, ExternalLink, CheckCircle2, AlertTriangle } from "lucide-react";
 import type { ChatResponse, JobFitResult } from "@/lib/foleide-ai";
@@ -39,6 +39,37 @@ export function FoleideAIClient() {
   const [jobText, setJobText] = useState("");
   const [fitResult, setFitResult] = useState<JobFitResult | null>(null);
   const [fitLoading, setFitLoading] = useState(false);
+
+  const listRef = useRef<HTMLDivElement>(null);
+  const fitRef = useRef<HTMLDivElement>(null);
+
+  // Keep the newest exchange in view: follow the question and the "thinking"
+  // indicator to the bottom, then align a new answer's top with the top of the
+  // list so long answers are read from the start.
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list || messages.length <= 1) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const behavior: ScrollBehavior = reduce ? "auto" : "smooth";
+    const last = list.lastElementChild as HTMLElement | null;
+    const answered = !loading && messages[messages.length - 1].role === "assistant";
+    if (answered && last) {
+      list.scrollTo({ top: Math.max(0, last.offsetTop - 16), behavior });
+    } else {
+      list.scrollTo({ top: list.scrollHeight, behavior });
+    }
+    // On small screens the list itself may be partly off-screen.
+    const rect = list.getBoundingClientRect();
+    if (rect.bottom > window.innerHeight || rect.top < 0) {
+      list.scrollIntoView({ block: "nearest", behavior });
+    }
+  }, [messages, loading]);
+
+  useEffect(() => {
+    if (!fitResult || !fitRef.current) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    fitRef.current.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+  }, [fitResult]);
 
   async function sendQuestion(text: string) {
     const q = text.trim();
@@ -138,7 +169,12 @@ export function FoleideAIClient() {
           className="rounded-2xl border overflow-hidden flex flex-col"
           style={{ borderColor: "var(--border)", backgroundColor: "var(--surface)" }}
         >
-          <div className="p-4 sm:p-6 space-y-4 max-h-[540px] overflow-y-auto">
+          <div
+            ref={listRef}
+            role="log"
+            aria-live="polite"
+            className="relative p-4 sm:p-6 space-y-4 max-h-[540px] overflow-y-auto"
+          >
             {messages.map((msg, i) => (
               <div
                 key={i}
@@ -184,6 +220,20 @@ export function FoleideAIClient() {
                 </div>
               </div>
             ))}
+            {loading && (
+              <div className="flex flex-col items-start">
+                <div
+                  className="rounded-2xl px-4 py-3 text-sm animate-pulse"
+                  style={{
+                    backgroundColor: "var(--surface-subtle)",
+                    color: "var(--text-muted)",
+                    border: "1px solid var(--border)",
+                  }}
+                >
+                  Thinking…
+                </div>
+              </div>
+            )}
           </div>
 
           <div className="px-4 sm:px-6 py-3 border-t flex flex-wrap gap-2" style={{ borderColor: "var(--border)" }}>
@@ -301,7 +351,7 @@ export function FoleideAIClient() {
           </form>
 
           {fitResult && (
-            <div className="pt-4 border-t space-y-5" style={{ borderColor: "var(--border)" }}>
+            <div ref={fitRef} className="pt-4 border-t space-y-5 scroll-mt-24" style={{ borderColor: "var(--border)" }}>
               <div className="flex flex-wrap items-center gap-4">
                 <div
                   className="px-4 py-2 rounded-xl text-center"
