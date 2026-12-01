@@ -48,8 +48,8 @@ export async function GET(req: NextRequest) {
     if (preview) {
       return new NextResponse(report.html, { headers: { "Content-Type": "text/html; charset=utf-8" } });
     }
-    const id = await sendReportEmail(report.subject, report.html, report.text);
-    return NextResponse.json({ sent: true, id, entries: rows.length });
+    await sendReportEmail(report.subject, report.html, report.text);
+    return NextResponse.json({ sent: true, entries: rows.length });
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
     console.error("weekly usage report failed:", message);

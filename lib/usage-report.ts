@@ -206,18 +206,20 @@ ${parts.join("\n")}
   return { subject, html, text };
 }
 
-export async function sendReportEmail(subject: string, html: string, text: string): Promise<string> {
-  const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.USAGE_REPORT_TO;
-  const from = process.env.USAGE_REPORT_FROM ?? "Foleide AI <onboarding@resend.dev>";
-  if (!apiKey || !to) throw new Error("RESEND_API_KEY / USAGE_REPORT_TO not set");
-  const res = await fetch("https://api.resend.com/emails", {
+/**
+ * Sends through CalOne's mail endpoint (www.calone.com, local Postfix), so no
+ * third-party email service is needed. Sender: "Foleide AI <calone-noreply@calone.com>".
+ * Without USAGE_REPORT_TO the endpoint falls back to its default admin inbox.
+ */
+export async function sendReportEmail(subject: string, html: string, text: string): Promise<void> {
+  const endpoint = process.env.USAGE_REPORT_EMAIL_ENDPOINT ?? "https://www.calone.com/api/eventplanner-send-email";
+  const to = (process.env.USAGE_REPORT_TO ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+  const res = await fetch(endpoint, {
     method: "POST",
-    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from, to: to.split(",").map((s) => s.trim()).filter(Boolean), subject, html, text }),
-    signal: AbortSignal.timeout(15000),
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ subject, content: text, html, from_name: "Foleide AI", ...(to.length ? { recipients: to } : {}) }),
+    signal: AbortSignal.timeout(20000),
   });
-  const body = (await res.json().catch(() => ({}))) as { id?: string; message?: string };
-  if (!res.ok) throw new Error(`Resend failed: HTTP ${res.status} ${body.message ?? ""}`.trim());
-  return body.id ?? "";
+  const body = (await res.json().catch(() => ({}))) as { success?: boolean; error?: string };
+  if (!res.ok || !body.success) throw new Error(`CalOne email failed: HTTP ${res.status} ${body.error ?? ""}`.trim());
 }
