@@ -99,6 +99,7 @@ export default function ContactPage() {
         <div className="flex flex-wrap gap-3 text-sm">
           {[
             { label: "CalOne Calendar", href: profile.links.calone },
+            { label: "Enry AS", href: profile.links.enry },
             { label: "Mexicano (NTNUI Padel)", href: profile.links.mexicano },
             { label: "LinkedIn", href: profile.links.linkedin },
             { label: "GitHub", href: profile.links.github },
