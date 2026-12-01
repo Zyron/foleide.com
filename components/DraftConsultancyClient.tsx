@@ -674,7 +674,7 @@ export function DraftConsultancyClient() {
 
         <div className="flex flex-wrap gap-3 shrink-0">
           <a
-            href="mailto:lars.foleide@gmail.com?subject=30-minute%20AI%20Consultation%20%E2%80%94%20foleide.com"
+            href="mailto:lars@foleide.com?subject=30-minute%20AI%20Consultation%20%E2%80%94%20foleide.com"
             className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold"
             style={{ backgroundColor: "var(--accent)", color: "var(--accent-text)" }}
           >
